@@ -64,7 +64,15 @@
 .empty {
   display: inline-block;
   color: var(--mute);
+}
+.empty:global(.tbc) {
   padding: 0.5rem 0.75rem;
+}
+/* the facts above the lineup columns, full width, before the room headings */
+.lineup > .facts {
+  margin: 0 0 2.5rem;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .pager {
@@ -83,7 +91,7 @@
   font-weight: 700;
   font-size: 1.125rem;
 }
-.pager .label {
+.pager :global(.label) {
   color: var(--mute);
 }
 .right {
@@ -96,8 +104,6 @@
     grid-template-columns: 1fr;
   }
 }
-.roomNote {
-  display: block;
-  margin-top: 0.4rem;
-  color: var(--ink);
+.roomNote::before {
+  content: " · ";
 }

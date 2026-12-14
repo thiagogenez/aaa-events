@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className={home.page}>
-      <Nav />
-      <main className={s.main}>
+      <Nav current="contact" />
+      <main id="content" className={s.main}>
         <div className={s.intro}>
           <h1 className={s.title}>Say hello</h1>
           <p>
@@ -27,7 +27,7 @@ export default function ContactPage() {
         </div>
         <ContactForm />
       </main>
-      <Footer />
+      <Footer current="contact" />
     </div>
   );
 }

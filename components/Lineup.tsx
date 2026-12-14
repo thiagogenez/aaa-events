@@ -1,8 +1,9 @@
+import { EXTERNAL } from "@/lib/site";
 import { type Artist, artistUrl, raUrl } from "@/lib/events";
 
 function Ra({ slug, who }: { slug: string; who: string }) {
   return (
-    <a href={raUrl(slug)} className="ra" aria-label={`${who} on RA`}>
+    <a href={raUrl(slug)} {...EXTERNAL} className="ra" aria-label={`${who} on RA`}>
       RA
     </a>
   );
@@ -31,7 +32,7 @@ export function ArtistName({ a, className }: { a: Artist; className?: string }) 
   return (
     <span className={className}>
       {a.aaa ? (
-        <a href={artistUrl(a.aaa)} className="underline decoration-1 underline-offset-4">
+        <a href={artistUrl(a.aaa)} {...EXTERNAL} className="underline decoration-1 underline-offset-4">
           {a.name}
           <span className="sr-only"> on AAA Artists</span>
         </a>
@@ -40,18 +41,5 @@ export function ArtistName({ a, className }: { a: Artist; className?: string }) 
       )}
       {a.ra && <Ra slug={a.ra} who={a.name} />}
     </span>
-  );
-}
-
-export function InlineLineup({ artists, className }: { artists: Artist[]; className?: string }) {
-  return (
-    <p className={className}>
-      {artists.map((a, i) => (
-        <span key={a.name}>
-          {i > 0 && <span aria-hidden> · </span>}
-          <ArtistName a={a} />
-        </span>
-      ))}
-    </p>
   );
 }

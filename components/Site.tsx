@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, EXTERNAL } from "@/lib/site";
 import { Arrow } from "./Arrow";
 import s from "./Site.module.css";
 
@@ -9,23 +9,27 @@ const SOCIALS = [
   { label: "RA", href: "https://ra.co/promoters/142804" },
 ];
 
-export function Nav() {
+type Page = "home" | "event" | "contact" | "privacy";
+
+export function Nav({ current }: { current?: Page }) {
+  const here = (p: Page) => (current === p ? { "aria-current": "page" as const } : {});
   return (
     <header className={s.nav}>
-      <a href="/" className={s.logo}>
-        <img src="/brand/logo-square-filled.png" alt="AAA Events, home" />
+      <a href="#content" className="skip">
+        Skip to content
+      </a>
+      <a href="/" className={s.logo} {...here("home")}>
+        <img src="/brand/logo-nav.png" alt="AAA Events, home" width={56} height={54} />
       </a>
       <nav className="label" aria-label="Main">
         <a href="/#next" className={s.hideSmall}>
           Next
         </a>
-        <a href="/#archive" className={s.hideSmall}>
-          Past events
-        </a>
-        <a href="/contact">
+        <a href="/#archive">Past events</a>
+        <a href="/contact" {...here("contact")}>
           Contact
         </a>
-        <a href="https://aaaartists.co">
+        <a href="https://aaaartists.co" {...EXTERNAL} className={s.hideSmall}>
           AAA Artists <Arrow />
         </a>
       </nav>
@@ -33,7 +37,20 @@ export function Nav() {
   );
 }
 
-export function Footer() {
+// On /contact the page itself is the contact block, so the footer keeps only the socials.
+export function Footer({ current }: { current?: Page }) {
+  const socials = (
+    <ul className={s.socials}>
+      {SOCIALS.map((x) => (
+        <li key={x.label}>
+          <a href={x.href} {...EXTERNAL}>
+            {x.label} <Arrow />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <footer className={s.footer}>
       <div className={s.about}>
@@ -41,32 +58,34 @@ export function Footer() {
         <p>
           AAA Events started in 2023, when a group of trance fans put on their first night in London. These days we
           run Fusion in London and put on showcases at ADE. Our agency,{" "}
-          <a href="https://aaaartists.co">AAA Artists</a>, is the next chapter.
+          <a href="https://aaaartists.co" {...EXTERNAL}>
+            AAA Artists
+          </a>
+          , is the next chapter.
         </p>
       </div>
       <div className={s.contact}>
-        <h2 className={s.heading}>Contact</h2>
-        <p className={s.email}>
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        </p>
-        <p className={s.note}>
-          Got an idea for a night or an artist we should book? <a href="/contact">Send us a message</a>.
-        </p>
-        <ul className={s.socials}>
-          {SOCIALS.map((x) => (
-            <li key={x.label}>
-              <a href={x.href} target="_blank" rel="noopener noreferrer">
-                {x.label} <Arrow />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {current === "contact" ? (
+          <h2 className={s.heading}>Follow</h2>
+        ) : (
+          <>
+            <h2 className={s.heading}>Contact</h2>
+            <p className={s.email}>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </p>
+            <p className={s.note}>
+              Got an idea for a night or an artist we should book? <a href="/contact">Send us a message</a>.
+            </p>
+          </>
+        )}
+        {socials}
       </div>
       <div className={s.base}>
         <img src="/brand/logo-wordmark.png" alt="" className={s.wordmark} />
         <p className={`${s.baseLinks} label`}>
-          <a href="/privacy">Privacy</a>
+          <a href="/privacy" {...(current === "privacy" ? { "aria-current": "page" as const } : {})}>
+            Privacy
+          </a>
           <span>London · Amsterdam</span>
         </p>
       </div>

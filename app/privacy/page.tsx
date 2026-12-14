@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Footer, Nav } from "@/components/Site";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, EXTERNAL } from "@/lib/site";
 import home from "../home.module.css";
 import s from "./privacy.module.css";
 
@@ -25,8 +25,8 @@ const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 export default function PrivacyPage() {
   return (
     <div className={home.page}>
-      <Nav />
-      <main className={s.main}>
+      <Nav current="privacy" />
+      <main id="content" className={s.main}>
         <p className="label">AAA Events</p>
         <h1 className={s.title}>Privacy notice</h1>
         <p className={s.updated}>Last updated {LAST_UPDATED}</p>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
           <h2>Who is responsible for your information</h2>
           <p>
             AAA Events is run by {CONTROLLER.legalName}, the company behind{" "}
-            <a href="https://aaaartists.co">AAA Artists</a>. It is the controller of the information you send us. Its
+            <a {...EXTERNAL} href="https://aaaartists.co">AAA Artists</a>. It is the controller of the information you send us. Its
             address is {CONTROLLER.address}.
           </p>
           <ul>
@@ -88,15 +88,15 @@ export default function PrivacyPage() {
           <h2>Who else handles it</h2>
           <ul>
             <li>
-              <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> hosts this website and runs the spam
+              <a {...EXTERNAL} href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> hosts this website and runs the spam
               check (Turnstile) and rate limits on the form.
             </li>
             <li>
-              <a href="https://www.brevo.com/legal/privacypolicy/">Brevo</a>, an email provider based in the EU,
+              <a {...EXTERNAL} href="https://www.brevo.com/legal/privacypolicy/">Brevo</a>, an email provider based in the EU,
               delivers your message to our inbox.
             </li>
             <li>
-              <a href="https://privacy.microsoft.com/">Microsoft</a> hosts our mailbox, where your message and our reply
+              <a {...EXTERNAL} href="https://privacy.microsoft.com/">Microsoft</a> hosts our mailbox, where your message and our reply
               are stored.
             </li>
           </ul>
@@ -136,11 +136,11 @@ export default function PrivacyPage() {
           <h2>Complaints</h2>
           <p>
             If you are unhappy with how we handled your data, email {mail} first. You can also complain to the{" "}
-            <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office</a>.
+            <a {...EXTERNAL} href="https://ico.org.uk/make-a-complaint/">Information Commissioner&apos;s Office</a>.
           </p>
         </section>
       </main>
-      <Footer />
+      <Footer current="privacy" />
     </div>
   );
 }

@@ -59,22 +59,52 @@ html {
   }
 }
 
-/* Small RA badge after an artist name. */
+/* Small RA badge after an artist name; the hit area is padded out to a usable size. */
 .ra {
+  position: relative;
   display: inline-block;
-  margin-left: 0.4em;
-  padding: 0.15em 0.35em;
+  margin-left: 0.45em;
+  padding: 0.2em 0.4em;
   border: 1px solid var(--line);
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
-  vertical-align: 0.25em;
+  vertical-align: 0.2em;
   color: var(--mute);
   text-decoration: none;
   transition: color 0.2s, border-color 0.2s;
 }
+a.ra::after {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
 .ra:hover {
   color: var(--ink);
   border-color: var(--ink);
+}
+
+/* Set by StaleGuard when the next event's date has passed since the last build. */
+.pastOnly {
+  display: none !important;
+}
+[data-past] .pastOnly {
+  display: flex !important;
+}
+[data-past] .upcomingOnly {
+  display: none !important;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+}
+.skip:focus {
+  top: 1rem;
 }

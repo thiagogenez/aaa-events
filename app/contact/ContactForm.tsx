@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import s from "./contact.module.css";
 
 const TOPICS = ["Suggestion", "Artist suggestion", "Event idea", "Other"] as const;
@@ -10,29 +11,41 @@ const TOPICS = ["Suggestion", "Artist suggestion", "Event idea", "Other"] as con
 export function ContactForm() {
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [sent, setSent] = useState(false);
+  const status = useRef<HTMLDivElement>(null);
+  const first = useRef<HTMLInputElement>(null);
 
-  if (sent) {
-    return (
-      <div className={s.done} role="status">
+  useEffect(() => {
+    if (sent) status.current?.focus();
+  }, [sent]);
+
+  return (
+    <>
+      <div ref={status} className={s.done} role="status" tabIndex={-1} hidden={!sent}>
         <p className={s.doneTitle}>Thanks. This is a prototype, so nothing was sent.</p>
-        <button type="button" className={s.ghost} onClick={() => setSent(false)}>
+        <button
+          type="button"
+          className={s.ghost}
+          onClick={() => {
+            flushSync(() => setSent(false));
+            first.current?.focus();
+          }}
+        >
           Back to the form
         </button>
       </div>
-    );
-  }
-
-  return (
-    <form
-      className={s.form}
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+      {/* POST, so a submit before the script loads never puts the message in a URL */}
+      <form
+        method="post"
+        className={s.form}
+        hidden={sent}
+        onSubmit={(e) => {
+          e.preventDefault();
+          setSent(true);
+        }}
+      >
       <label className={s.field}>
         <span className="label">Name</span>
-        <input name="name" required maxLength={100} autoComplete="name" />
+        <input ref={first} name="name" required maxLength={100} autoComplete="name" />
       </label>
       <label className={s.field}>
         <span className="label">Email</span>
@@ -65,6 +78,7 @@ export function ContactForm() {
       <button type="submit" className={s.cta}>
         Send message
       </button>
-    </form>
+      </form>
+    </>
   );
 }

@@ -23,6 +23,12 @@ npm run build      # static export in ./out
 3. **Production** is the manual "Deploy production" workflow, from `main`, and waits for
    approval on the `production` environment.
 
+The site decides which night is "next" when it is built. Staging rebuilds itself every morning;
+production does not, so **run "Deploy production" the morning after every event** to move it into
+the archive (until then the browser hides its tickets). GitHub switches off scheduled workflows in
+public repos after 60 days without activity: if the daily staging run stops, re-enable it under
+Actions.
+
 Each GitHub environment needs the `CLOUDFLARE_ACCOUNT_ID` variable and a
 `CLOUDFLARE_API_TOKEN` secret (Workers Scripts: Edit, scoped to the AAA account).
 

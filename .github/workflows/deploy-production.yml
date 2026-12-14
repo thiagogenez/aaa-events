@@ -22,4 +22,3 @@ jobs:
     uses: ./.github/workflows/deploy.yml
     with:
       environment: production
-    secrets: inherit

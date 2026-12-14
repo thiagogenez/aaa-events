@@ -13,7 +13,7 @@ rooms:
     room: Middle Room
     start: "14:00" # part times from the official flyer; RA gives 14:00 to 02:00 overall
     end: "22:00"
-    glow: "#f9f46b" # day party lasers: the flyer's "360" yellow
+    glow: "#e2701c" # day party lasers: the orange ring of the day party flyer
     lineup:
       - { name: "Xijaro & Pitch", aaa: xijaro-pitch, ra: xijaropitch }
       - { name: Driftmoon, ra: driftmoon }
@@ -25,14 +25,15 @@ rooms:
     room: The Loft
     start: "22:00"
     end: "02:00"
-    glow: "#9b4dff" # after party lasers: purple, chosen by Thiago
-    # flyer: after party flyer [TBC]; the event flyer below is the day party one
+    glow: "#5591e0" # after party lasers: the blue glow of the After Dark flyer, a little more saturated
+    flyer: /events/2027-01-16-chasing-dreams-360/after-dark.webp # "Chasing Dreams: After Dark", from the Instagram post
     note: Included in the ticket # RA: "Loft and included in ticket price"
     lineup:
       - { name: Frank Spector, ra: frankspector }
       - { name: FROGR, aaa: frogr, ra: frogr }
       - { name: SAGO, aaa: sago, ra: sago-uk }
       - { name: Mr B, aaa: mr-b, ra: djmrb }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez } # on the After Dark flyer, not yet on RA
       - { name: Andrew Sharpe, ra: andrewsharpe }
 tickets:
   - { label: Skiddle, url: "https://www.skiddle.com/whats-on/London/Egg-Club/Chasing-Dreams-360/43015898/" }
@@ -42,3 +43,4 @@ glow: "#e2701c" # flyer's dominant colour, used for light spill
 sources:
   - https://ra.co/events/2558691
   - https://www.skiddle.com/whats-on/London/Egg-Club/Chasing-Dreams-360/43015898/
+  - https://www.instagram.com/p/DgqIoCjiGgO/ # flyers, After Dark name and lineup

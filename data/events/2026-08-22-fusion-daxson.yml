@@ -2,7 +2,7 @@ title: Fusion presents Daxson
 series: Fusion
 date: "2026-08-22"
 start: "14:00"
-end: "03:00" # XOYO 2pm to 10pm, After Dark at Colours Hoxton 10pm to 3am
+end: "22:00" # XOYO; the After Dark room below moved on to Colours Hoxton, 22:00 to 03:00
 venue: XOYO
 city: London
 country: UK
@@ -23,7 +23,10 @@ rooms:
       - { name: YAARS, ra: yaars }
       - { name: Andrew Sharpe, ra: andrewsharpe }
       - { name: Mr B, aaa: mr-b, ra: djmrb }
-  - name: After Dark, Colours Hoxton
+  - name: After Dark
+    room: Colours Hoxton
+    start: "22:00"
+    end: "03:00"
     lineup:
       - { name: Aidyscape, ra: aidyscape }
       - { name: IZZY, ra: izzynl }

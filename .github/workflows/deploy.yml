@@ -28,6 +28,9 @@ jobs:
     environment:
       name: ${{ inputs.environment }}
       url: ${{ steps.publish.outputs.url }}
+    defaults:
+      run:
+        shell: bash # -eo pipefail, so a failing wrangler in front of tee fails the step
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -66,9 +69,18 @@ jobs:
         env:
           URL: ${{ steps.publish.outputs.url }}
         run: |
-          for path in / /contact /privacy; do
+          # every page type, plus one hashed script the home page loads, so a partial upload fails
+          event=$(find out/events -name '*.html' | head -n1 | sed 's#^out##; s#\.html$##')
+          test -n "$event" || { echo "::error::No event page in the export"; exit 1; }
+          for path in / /contact /privacy "$event"; do
             curl -fsS --retry 5 --retry-all-errors --retry-delay 3 "$URL$path" -o page.html
             grep -q "AAA Events" page.html || { echo "::error::$path did not render"; exit 1; }
           done
           curl -fsS "$URL/" -o home.html
-          grep -q "Our next event" home.html || { echo "::error::Home page has no next event"; exit 1; }
+          script=$(grep -oE '/_next/static/[^"]+\.js' home.html | head -n1)
+          test -n "$script" || { echo "::error::No script found on the home page"; exit 1; }
+          curl -fsS -o /dev/null "$URL$script"
+          # _headers is parsed, not uploaded: make sure it was applied
+          curl -fsSI "$URL/" -o headers.txt
+          grep -qi '^content-security-policy:' headers.txt || { echo "::error::No CSP header"; exit 1; }
+          grep -qi '^x-robots-tag: noindex' headers.txt || { echo "::error::No noindex header (remove this check at launch)"; exit 1; }

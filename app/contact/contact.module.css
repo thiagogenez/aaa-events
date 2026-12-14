@@ -39,7 +39,7 @@
   flex-direction: column;
   gap: 0.6rem;
 }
-.field .label small {
+.field :global(.label) small {
   color: var(--mute);
   font-size: inherit;
   margin-left: 0.5em;

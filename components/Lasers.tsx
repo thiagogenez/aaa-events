@@ -34,10 +34,9 @@ export function Lasers({ color = "#ffffff", colors, origin = [0.5, 1.02], beams 
     let w = 0;
     let h = 0;
     let raf = 0;
-    let visible = true;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = canvas.clientWidth;
       h = canvas.clientHeight;
       canvas.width = w * dpr;
@@ -94,19 +93,20 @@ export function Lasers({ color = "#ffffff", colors, origin = [0.5, 1.02], beams 
     };
 
     const loop = (t: number) => {
-      if (visible) draw(t);
+      draw(t);
       raf = requestAnimationFrame(loop);
     };
 
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
+    // off screen, stop asking for frames at all; start again when it comes back
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting && !still) raf = requestAnimationFrame(loop);
     });
     io.observe(canvas);
     if (still) draw(2600);
-    else raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();

@@ -4,7 +4,7 @@
   padding: clamp(3rem, 7vw, 6rem) var(--gutter) 5rem;
   line-height: 1.6;
 }
-.main > .label {
+.main > :global(.label) {
   color: var(--mute);
 }
 .title {

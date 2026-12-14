@@ -24,7 +24,8 @@
   gap: 0.4em;
   transition: color 0.2s;
 }
-.nav nav a:hover {
+.nav nav a:hover,
+.nav nav a[aria-current="page"] {
   color: var(--ink);
 }
 
