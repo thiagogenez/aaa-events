@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Flaps.module.css";
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-// Split-flap text: each character sits in its own cell and cycles before settling. Like a
-// departures board refreshing, every flap on the page flips again on the turn of each minute,
-// but only while it is on screen and the tab is visible. Reduced motion never animates.
+// Split-flap text, as on a departures board. Each cell turns on its own drum: digits through
+// digits, letters through letters, anything else never moves. The cells start in reading order,
+// so the board updates as a wave, and each change drops the old top half like a real flap.
+// Every flap on the page flips again on the turn of each minute, but only while it is on
+// screen and the tab is visible. Reduced motion never animates.
 type Props = {
   text: string;
   size?: "xl" | "lg" | "md" | "sm" | "board";
@@ -18,29 +18,42 @@ type Props = {
   still?: boolean;
 };
 
-const BLANK = "\u00a0";
+const BLANK = " ";
+const DIGITS = "0123456789";
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const STEPS = 4; // glyphs shown before each cell lands
+const STEP_MS = 60;
+const STAGGER_MS = 40; // between neighbouring cells
+const DELAY_MS = 60; // per unit of `delay`, so later rows of a board follow earlier ones
+
+// The glyphs a cell shows on its way to `c`, ending on `c`.
+function drum(c: string) {
+  const set = DIGITS.includes(c) ? DIGITS : LETTERS.includes(c) ? LETTERS : "";
+  const at = set.indexOf(c);
+  if (at < 0) return [c];
+  return Array.from({ length: STEPS + 1 }, (_, k) => set[(at - STEPS + k + set.length) % set.length]);
+}
 
 export function Flaps({ text, size = "md", delay = 0, width = 0, still = false }: Props) {
   const final = text.toUpperCase().padEnd(width, BLANK);
-  const [shown, setShown] = useState(final);
+  // elapsed ms of the current flip; Infinity means settled
+  const [t, setT] = useState(Infinity);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (still || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let spin = 0;
+    const end = delay * DELAY_MS + final.length * STAGGER_MS + STEPS * STEP_MS;
+    let raf = 0;
     let visible = true;
     const flip = () => {
-      window.clearInterval(spin);
-      let tick = 0;
-      spin = window.setInterval(() => {
-        tick++;
-        setShown(
-          [...final]
-            .map((c, i) => (c === " " || c === BLANK || tick > i * 1.5 + 8 + delay ? c : GLYPHS[(tick * 7 + i * 13) % GLYPHS.length]))
-            .join(""),
-        );
-        if (tick > final.length * 1.5 + 10 + delay) window.clearInterval(spin);
-      }, 45);
+      cancelAnimationFrame(raf);
+      const t0 = performance.now();
+      const loop = (now: number) => {
+        const e = now - t0;
+        setT(e < end ? e : Infinity);
+        if (e < end) raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -53,9 +66,9 @@ export function Flaps({ text, size = "md", delay = 0, width = 0, still = false }
       onMinute();
       every = window.setInterval(onMinute, 60_000);
     }, 60_000 - (Date.now() % 60_000));
-    flip();
+    if (document.visibilityState === "visible") flip();
     return () => {
-      window.clearInterval(spin);
+      cancelAnimationFrame(raf);
       window.clearTimeout(first);
       window.clearInterval(every);
       io.disconnect();
@@ -65,11 +78,23 @@ export function Flaps({ text, size = "md", delay = 0, width = 0, still = false }
   return (
     <span ref={ref} className={`${s.flaps} ${s[size]}`}>
       <span className="sr-only">{text}</span>
-      {[...shown].map((c, i) => (
-        <span key={i} className={c === " " ? s.gap : s.cell} aria-hidden>
-          {c}
-        </span>
-      ))}
+      {[...final].map((c, i) => {
+        if (c === " ") return <span key={i} className={s.gap} aria-hidden />;
+        const d = drum(c);
+        const step = Math.max(0, Math.min(STEPS, Math.floor((t - delay * DELAY_MS - i * STAGGER_MS) / STEP_MS)));
+        const moving = t !== Infinity && d.length > 1 && step > 0;
+        return (
+          <span key={i} className={s.cell} aria-hidden>
+            {d[Math.min(step, d.length - 1)]}
+            {/* the previous glyph's top half, falling; keyed by step so each change replays it */}
+            {moving && (
+              <span key={step} className={s.fall}>
+                {d[step - 1]}
+              </span>
+            )}
+          </span>
+        );
+      })}
     </span>
   );
 }

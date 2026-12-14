@@ -4,10 +4,10 @@ import { Arrow } from "@/components/Arrow";
 import { Flyer } from "@/components/Flyer";
 import { ArtistName } from "@/components/Lineup";
 import { Flaps } from "@/components/Flaps";
-import { DateLine, NextHero, Timetable } from "@/components/NextEvent";
+import { NextHero, Timetable } from "@/components/NextEvent";
 import { Footer, Nav } from "@/components/Site";
 import { type AAAEvent, CROWD_PHOTO, getEvents } from "@/lib/events";
-import { parts, place, seriesLine, TBC } from "@/lib/format";
+import { hours, parts, place, seriesLine, TBC } from "@/lib/format";
 import { EXTERNAL } from "@/lib/site";
 import home from "../../home.module.css";
 import s from "./event.module.css";
@@ -25,8 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // The facts block: partner credit, free entry and the short description, when there are any.
-function Facts({ e }: { e: AAAEvent }) {
-  if (!e.partner && !e.free && !e.about) return null;
+// An upcoming night carries its description in the hero, so it passes about={false}.
+function Facts({ e, about = true }: { e: AAAEvent; about?: boolean }) {
+  if (!e.partner && !e.free && !(about && e.about)) return null;
   return (
     <dl className={s.facts}>
       {e.partner && (
@@ -41,7 +42,7 @@ function Facts({ e }: { e: AAAEvent }) {
           <dd>Free</dd>
         </div>
       )}
-      {e.about && (
+      {about && e.about && (
         <div className={s.wide}>
           <dt className="label">The night</dt>
           <dd>{e.about}</dd>
@@ -61,8 +62,8 @@ function PastHero({ e }: { e: AAAEvent }) {
       <div className={home.haze} aria-hidden />
       <div className={home.heroText}>
         <p className={home.kicker}>Past event</p>
-        <Flaps text={`${p.day} ${p.month}`} size="xl" still />
-        <DateLine e={e} />
+        <Flaps text={`${p.day} ${p.month} ${p.year}`} size="xl" still />
+        <p className={`${home.dateSub} tnum`}>{hours(e)}</p>
         <h1 id="next-title" className={home.title}>
           {e.title}
         </h1>
@@ -110,20 +111,27 @@ export default async function EventPage({ params }: Props) {
           <h2 id="lineup" className={home.listHead}>
             Lineup
           </h2>
-          {e.upcoming && <Facts e={e} />}
+          {e.upcoming && <Facts e={e} about={false} />}
           <div className={s.rooms}>
             {e.rooms.map((r, j) => (
               <div key={r.name ?? j} className={s.room} style={{ ["--glow" as string]: r.glow ?? e.glow }}>
                 {(r.name || r.room) && (
                   <header className={s.roomHead}>
-                    <h3>
-                      <Flaps text={r.name ?? e.title} size="board" delay={j * 3} still={!e.upcoming} />
-                    </h3>
-                    <p className="label tnum">
-                      {[r.room, r.start && (r.end ? `${r.start} to ${r.end}` : `from ${r.start}`), r.note]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
+                    {/* an upcoming night already has its parts, hours and rooms on the timetable above */}
+                    {e.upcoming ? (
+                      <h3 className={s.roomName}>{r.name ?? e.title}</h3>
+                    ) : (
+                      <>
+                        <h3>
+                          <Flaps text={r.name ?? e.title} size="board" still />
+                        </h3>
+                        <p className="label tnum">
+                          {[r.room, r.start && (r.end ? `${r.start} to ${r.end}` : `from ${r.start}`), r.note]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                      </>
+                    )}
                   </header>
                 )}
                 <ul>
@@ -138,22 +146,23 @@ export default async function EventPage({ params }: Props) {
           </div>
         </section>
 
-        <section className={s.photos} aria-labelledby="photos">
-          <h2 id="photos" className={home.listHead}>
-            Photos
-          </h2>
-          {e.photos?.length ? (
-            <div className={s.photoGrid}>
-              {e.photos.map((src) => (
-                <img key={src} src={src} alt={`${e.title}, ${e.venue}`} loading="lazy" />
-              ))}
-            </div>
-          ) : e.upcoming ? (
-            <p className={s.empty}>Photos go up after the night.</p>
-          ) : (
-            <p className={`${s.empty} tbc`}>Official photos {TBC}</p>
-          )}
-        </section>
+        {/* no empty Photos section before the night; afterwards a missing set shows [TBC] */}
+        {(e.photos?.length || !e.upcoming) && (
+          <section className={s.photos} aria-labelledby="photos">
+            <h2 id="photos" className={home.listHead}>
+              Photos
+            </h2>
+            {e.photos?.length ? (
+              <div className={s.photoGrid}>
+                {e.photos.map((src) => (
+                  <img key={src} src={src} alt={`${e.title}, ${e.venue}`} loading="lazy" />
+                ))}
+              </div>
+            ) : (
+              <p className={`${s.empty} tbc`}>Official photos {TBC}</p>
+            )}
+          </section>
+        )}
 
         <nav className={s.pager} aria-label="Other nights">
           {older ? (

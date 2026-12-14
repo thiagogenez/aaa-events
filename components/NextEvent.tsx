@@ -1,4 +1,5 @@
 import s from "@/app/home.module.css";
+import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { Flaps } from "@/components/Flaps";
 import { Flyer } from "@/components/Flyer";
@@ -21,19 +22,6 @@ function Tickets({ e }: { e: AAAEvent }) {
         </a>
       ))}
     </>
-  );
-}
-
-// "Saturday 16 January 2027 · 14:00 to 02:00", breaking between the two halves, never inside them.
-export function DateLine({ e }: { e: AAAEvent }) {
-  return (
-    <p className={`${s.dateSub} tnum`}>
-      <span>{longDate(e)}</span>
-      <span className={s.dot} aria-hidden>
-        {" · "}
-      </span>
-      <span>{hours(e)}</span>
-    </p>
   );
 }
 
@@ -78,13 +66,16 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
         <p className={s.where}>
           {[place(e), seriesLine(e)].filter(Boolean).join(" · ")}
         </p>
+        {e.about && <p className={s.about}>{e.about}</p>}
         <div className={`${s.actions} upcomingOnly`}>
           <Tickets e={e} />
         </div>
         {more && (
-          <a href={`/events/${e.slug}`} className={s.more}>
+          // client-side navigation, landing on what the hero has not shown yet; the slug is
+          // encoded so a file name can never smuggle anything into the URL
+          <Link href={`/events/${encodeURIComponent(e.slug)}#lineup`} className={s.more}>
             The night in full
-          </a>
+          </Link>
         )}
       </div>
 
@@ -101,9 +92,10 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
                     {r.name} flyer {TBC}
                   </div>
                 )}
+                {/* two lines, so the hours never break in the middle */}
                 <figcaption className="label tnum">
-                  {r.name}
-                  {r.start && ` · ${r.start}${r.end ? ` to ${r.end}` : ""}`}
+                  <span>{r.name}</span>
+                  {r.start && <span>{r.end ? `${r.start} to ${r.end}` : `from ${r.start}`}</span>}
                 </figcaption>
               </figure>
             );

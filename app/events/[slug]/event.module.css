@@ -44,6 +44,13 @@
 .roomHead h3 {
   font-size: inherit;
 }
+/* upcoming nights: the part name in plain type, its tiles already on the timetable above */
+.roomHead h3.roomName {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
 .roomHead :global(.label) {
   color: var(--mute);
 }
@@ -61,8 +68,13 @@
 }
 .photoGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 36rem), 1fr));
   gap: 0.5rem;
+}
+/* a lone or odd last photo runs full width rather than leaving half a row empty */
+.photoGrid img:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-height: 70vh;
 }
 .photoGrid img {
   width: 100%;

@@ -81,8 +81,13 @@
   display: contents;
 }
 .pairItem figcaption {
+  display: grid;
+  gap: 0.3rem;
   color: var(--ink);
   text-align: center;
+}
+.pairItem figcaption > span {
+  white-space: nowrap;
 }
 /* both flyers in the same 4:5 frame, centred, so their artwork sits at the same height */
 .pairFlyer {
@@ -169,6 +174,14 @@
   font-size: 1.25rem;
   color: var(--mute);
 }
+/* the one line that says what is special about the night */
+.about {
+  margin-top: 0.75rem;
+  max-width: 40rem;
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-wrap: pretty;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -181,10 +194,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.6em;
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding: 0 1.25rem;
   white-space: nowrap;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -203,6 +216,25 @@
 }
 .ghost:hover {
   border-color: var(--ink);
+}
+/* answer the press itself, not only the hover: a phone has no hover, so a tap showed nothing */
+.cta:active,
+.ghost:active {
+  transform: scale(0.97);
+  transition-duration: 0s;
+}
+.cta:active {
+  background: #fff;
+}
+.ghost:active {
+  border-color: var(--ink);
+  background: rgba(242, 242, 242, 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta:active,
+  .ghost:active {
+    transform: none;
+  }
 }
 
 .more {
@@ -425,11 +457,6 @@
   }
   .date {
     font-size: 30vw;
-  }
-  .dot {
-    display: block;
-    height: 0;
-    overflow: hidden;
   }
   .boardTitle {
     flex-direction: column;
