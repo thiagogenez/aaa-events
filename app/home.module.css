@@ -29,6 +29,11 @@
   filter: saturate(0.85) brightness(0.7);
   z-index: -2;
 }
+/* the next night's hero: the crowd photo keeps only a trace of its own colour, so the
+   flyers and beams carry the night's two colours */
+.faded {
+  filter: saturate(0.3) brightness(0.65);
+}
 .shade {
   position: absolute;
   inset: 0;
@@ -354,10 +359,29 @@
 .archiveHead p {
   color: var(--mute);
 }
+/* five across, so the home archive shows exactly one full row; the rest open below */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 2rem 1rem;
+}
+.allNights > summary {
+  margin-top: 2rem;
+  list-style: none;
+  cursor: pointer;
+}
+.allNights > summary::-webkit-details-marker {
+  display: none;
+}
+.allNights[open] > summary {
+  display: none;
+}
+.allNights > .grid {
+  margin-top: 2rem;
+}
+/* two across on a phone: the fifth night moves below the fold so the first rows stay full */
+.narrowOnly {
+  display: none;
 }
 .card {
   display: flex;
@@ -477,6 +501,12 @@
   }
   .grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .grid > .wideOnly {
+    display: none;
+  }
+  .narrowOnly {
+    display: block;
   }
   .slabDay {
     font-size: 2.5rem;

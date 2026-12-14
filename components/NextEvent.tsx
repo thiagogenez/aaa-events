@@ -39,7 +39,7 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
       style={pair ? { ["--glow" as string]: pair[0].glow, ["--glow2" as string]: pair[1].glow } : undefined}
     >
       <StaleGuard date={e.date} />
-      <img src={e.cover ?? CROWD_PHOTO} alt="" className={s.photo} fetchPriority="high" />
+      <img src={e.cover ?? CROWD_PHOTO} alt="" className={`${s.photo} ${s.faded}`} fetchPriority="high" />
       <div className={s.shade} aria-hidden />
       {pair ? (
         <Lasers
