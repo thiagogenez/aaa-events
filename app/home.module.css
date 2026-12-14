@@ -116,12 +116,12 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
-/* the logo's filled square, as a marker */
+/* the logo's filled square, split on the diagonal into the night's two colours (one if it has one part) */
 .kicker::before {
   content: "";
   width: 0.85em;
   height: 0.85em;
-  background: var(--ink);
+  background: linear-gradient(135deg, var(--glow) 50%, var(--glow2, var(--glow)) 50%);
 }
 
 .date {

@@ -15,9 +15,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   // the page takes the light of the next night, like every other page
-  const glow = getEvents().find((e) => e.upcoming)?.glow ?? "#ffffff";
+  const next = getEvents().find((e) => e.upcoming);
+  const glow = next?.rooms[0]?.glow ?? next?.glow ?? "#ffffff";
+  const glow2 = next?.rooms[1]?.glow ?? glow;
   return (
-    <div className={home.page} style={{ ["--glow" as string]: glow }}>
+    <div className={home.page} style={{ ["--glow" as string]: glow, ["--glow2" as string]: glow2 }}>
       <Nav current="contact" />
       <main id="content" className={s.main}>
         <Lasers color={glow} origin={[0.2, 1.02]} beams={7} className={s.lasers} />
