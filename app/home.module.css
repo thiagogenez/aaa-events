@@ -111,17 +111,28 @@
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.5rem;
-  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
-/* the logo's filled square, split on the diagonal into the night's two colours (one if it has one part) */
+/* a white light before the kicker; on the next event it blinks like a gate's boarding light */
 .kicker::before {
   content: "";
-  width: 0.85em;
-  height: 0.85em;
-  background: linear-gradient(135deg, var(--glow) 50%, var(--glow2, var(--glow)) 50%);
+  width: 0.6em;
+  height: 0.6em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.live::before {
+  box-shadow: 0 0 10px var(--ink);
+  animation: boarding 1.6s ease-in-out infinite;
+}
+@keyframes boarding {
+  50% {
+    opacity: 0.15;
+  }
 }
 
 .date {
@@ -133,6 +144,8 @@
 }
 .dateSub {
   margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--mute);
 }
 /* over a photo, grey text goes muddy: keep the hero's supporting lines white */
@@ -145,7 +158,7 @@
 }
 .title {
   margin-top: 1.75rem;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -209,7 +222,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 2rem;
@@ -227,7 +240,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 2rem;
@@ -298,7 +311,7 @@
   margin-bottom: 2rem;
 }
 .archiveHead h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
 }

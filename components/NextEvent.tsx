@@ -27,7 +27,7 @@ function Tickets({ e }: { e: AAAEvent }) {
 // "Saturday 16 January 2027 · 14:00 to 02:00", breaking between the two halves, never inside them.
 export function DateLine({ e }: { e: AAAEvent }) {
   return (
-    <p className={`${s.dateSub} label tnum`}>
+    <p className={`${s.dateSub} tnum`}>
       <span>{longDate(e)}</span>
       <span className={s.dot} aria-hidden>
         {" · "}
@@ -67,7 +67,7 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
       <div className={s.haze} aria-hidden />
 
       <div className={s.heroText}>
-        <p className={`${s.kicker} upcomingOnly`}>{kicker}</p>
+        <p className={`${s.kicker} ${s.live} upcomingOnly`}>{kicker}</p>
         <p className={`${s.kicker} pastOnly`}>This night has happened</p>
         <Flaps text={`${p.day} ${p.month}`} size="xl" />
         <DateLine e={e} />

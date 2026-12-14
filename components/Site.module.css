@@ -37,15 +37,15 @@
   border-top: 1px solid var(--line);
 }
 .heading {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 1.5rem;
 }
 .about p {
   max-width: 40rem;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  line-height: 1.4;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
   letter-spacing: -0.01em;
 }
 .footer a {

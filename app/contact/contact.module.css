@@ -146,9 +146,9 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding: 0 1.75rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
