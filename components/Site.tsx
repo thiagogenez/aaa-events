@@ -86,7 +86,6 @@ export function Footer({ current }: { current?: Page }) {
           <a href="/privacy" {...(current === "privacy" ? { "aria-current": "page" as const } : {})}>
             Privacy
           </a>
-          <span>London · Amsterdam</span>
         </p>
       </div>
     </footer>

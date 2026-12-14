@@ -222,7 +222,7 @@ Event page lineups in auto-fit columns (minimum 20rem). Each room opens like a b
 The contact intro takes the light of the next night: a seven-beam laser fan at 55% and a haze pool in the next event's `glow` behind it, a "Contact" square-marker kicker, and "SAY HELLO" on split-flap tiles (`Flaps`, lg).
 
 ### Footer
-About and Contact on the 7/5 split: the contact email, a line pointing to the contact form, social links as a hairline-ruled list with right-aligned arrows that take the page's `--glow` on hover, and a base line with the wordmark, the Privacy link and the cities as a label.
+About and Contact on the 7/5 split: the contact email, a line pointing to the contact form, social links as a hairline-ruled list with right-aligned arrows that take the page's `--glow` on hover, and a base line with the wordmark, and the Privacy link.
 
 ### Contact Form
 Name and email side by side, the topic as a row of square toggles (selected is ink on void), an optional artist field that appears only for "Artist suggestion", the message, a privacy line and the ink submit button. Inputs are #0b0b0b with a hairline border that turns ink on focus and red only after the user has interacted with an invalid field.

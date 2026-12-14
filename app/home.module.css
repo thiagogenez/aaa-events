@@ -35,7 +35,7 @@
   pointer-events: none;
   z-index: -1;
   background:
-    linear-gradient(to right, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.65)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0.7)),
     linear-gradient(to top, #000 1%, transparent 30%);
 }
 .lasers {
@@ -81,7 +81,7 @@
   display: contents;
 }
 .pairItem figcaption {
-  color: var(--mute);
+  color: var(--ink);
   text-align: center;
 }
 /* both flyers in the same 4:5 frame, centred, so their artwork sits at the same height */
@@ -121,8 +121,7 @@
   content: "";
   width: 0.85em;
   height: 0.85em;
-  background: var(--glow);
-  box-shadow: 0 0 18px var(--glow);
+  background: var(--ink);
 }
 
 .date {
@@ -135,6 +134,11 @@
 .dateSub {
   margin-top: 1rem;
   color: var(--mute);
+}
+/* over a photo, grey text goes muddy: keep the hero's supporting lines white */
+.hero .dateSub,
+.hero .where {
+  color: var(--ink);
 }
 .dateSub > span {
   white-space: nowrap;
