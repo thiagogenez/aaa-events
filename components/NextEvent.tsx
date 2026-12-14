@@ -131,7 +131,7 @@ export function Timetable({ e, later = [] }: { e: AAAEvent; later?: AAAEvent[] }
       <ul>
         {e.rooms.map((r, i) => (
           <li key={r.name ?? i} className={s.row}>
-            <span className={s.group}>
+            <span className={`${s.group} ${s.times}`}>
               {r.start ? <Flaps text={r.start} size="board" delay={i * 4} /> : <span className="tbc">{TBC}</span>}
               <span className={s.sep} aria-hidden>
                 -

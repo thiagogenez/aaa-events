@@ -266,6 +266,10 @@
   gap: 0.9rem;
   white-space: nowrap;
 }
+/* the hours light up in board amber, as on a departures board; the rest stays white */
+.times {
+  color: #ffb000;
+}
 .sep {
   color: var(--mute);
   font-weight: 700;
