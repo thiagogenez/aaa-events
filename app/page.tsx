@@ -1,8 +1,27 @@
 import { NextHero, Timetable } from "@/components/NextEvent";
 import { Footer, Nav } from "@/components/Site";
-import { CROWD_PHOTO, getEvents } from "@/lib/events";
+import { type AAAEvent, CROWD_PHOTO, getEvents } from "@/lib/events";
 import { parts, place, TBC } from "@/lib/format";
 import s from "./home.module.css";
+
+function card(e: AAAEvent, eager: boolean, className?: string) {
+  const d = parts(e);
+  return (
+    <li key={e.slug} className={className}>
+      <a href={`/events/${e.slug}`} className={s.card}>
+        <span className={s.slab} style={{ ["--glow" as string]: e.glow }}>
+          {e.flyer && <img src={e.flyer} alt="" className={s.slabFlyer} loading={eager ? "eager" : "lazy"} />}
+          <span className={`${s.slabDay} tnum`}>{d.day}</span>
+          <span className={`${s.slabWhen} label tnum`}>
+            {d.month} {d.year}
+          </span>
+        </span>
+        <span className={s.cardTitle}>{e.title}</span>
+        <span className={s.cardPlace}>{place(e)}</span>
+      </a>
+    </li>
+  );
+}
 
 export default function Home() {
   const events = getEvents();
@@ -39,28 +58,17 @@ export default function Home() {
               {past.length} nights since {past.at(-1)?.date.slice(0, 4)}
             </p>
           </div>
-          <ul className={s.grid}>
-            {past.map((e, i) => {
-              const d = parts(e);
-              return (
-                <li key={e.slug}>
-                  <a href={`/events/${e.slug}`} className={s.card}>
-                    <span className={s.slab} style={{ ["--glow" as string]: e.glow }}>
-                      {e.flyer && (
-                        <img src={e.flyer} alt="" className={s.slabFlyer} loading={i < 5 ? "eager" : "lazy"} />
-                      )}
-                      <span className={`${s.slabDay} tnum`}>{d.day}</span>
-                      <span className={`${s.slabWhen} label tnum`}>
-                        {d.month} {d.year}
-                      </span>
-                    </span>
-                    <span className={s.cardTitle}>{e.title}</span>
-                    <span className={s.cardPlace}>{place(e)}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          <ul className={s.grid}>{past.slice(0, 5).map((e, i) => card(e, i < 5, i === 4 ? s.wideOnly : undefined))}</ul>
+          {/* the newest five fill one row; the rest wait behind a button (four on a phone) */}
+          {past.length > 4 && (
+            <details className={`${s.allNights} ${past.length === 5 ? s.narrowOnly : ""}`}>
+              <summary className={s.ghost}>Show all {past.length} nights</summary>
+              <ul className={s.grid}>
+                {past[4] && card(past[4], false, s.narrowOnly)}
+                {past.slice(5).map((e) => card(e, false))}
+              </ul>
+            </details>
+          )}
         </section>
       </main>
       <Footer />
