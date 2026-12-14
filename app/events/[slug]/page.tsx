@@ -136,10 +136,6 @@ export default async function EventPage({ params }: Props) {
               </div>
             ))}
           </div>
-          <p className={s.note}>
-            <span className="aaa">AAA</span> the artist is on the AAA Artists roster.{" "}
-            <span className="ra">RA</span> opens their RA profile.
-          </p>
         </section>
 
         <section className={s.photos} aria-labelledby="photos">

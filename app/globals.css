@@ -59,51 +59,24 @@ html {
   }
 }
 
-/* Small RA badge after an artist name; the hit area is padded out to a usable size. */
-.ra {
-  position: relative;
-  display: inline-block;
-  margin-left: 0.45em;
-  padding: 0.2em 0.4em;
-  border: 1px solid var(--line);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  vertical-align: 0.2em;
+/* Lineup: the artist's name, with its AAA Artists and RA links on a quiet line under it. */
+.artist {
+  display: block;
+}
+.artistLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.15rem;
   color: var(--mute);
+}
+.artistLinks a {
+  padding: 0.35rem 0;
   text-decoration: none;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s;
 }
-a.ra::after {
-  content: "";
-  position: absolute;
-  inset: -12px -6px;
-}
-.ra:hover {
+.artistLinks a:hover {
   color: var(--ink);
-  border-color: var(--ink);
-}
-
-/* Roster artists: the name links to AAA Artists, marked by a filled AAA badge. */
-a.roster {
-  text-decoration: none;
-}
-a.roster:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.aaa {
-  display: inline-block;
-  margin-left: 0.45em;
-  padding: 0.2em 0.4em;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  vertical-align: 0.2em;
 }
 
 /* Set by StaleGuard when the next event's date has passed since the last build. */

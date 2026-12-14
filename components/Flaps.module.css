@@ -38,7 +38,8 @@
   width: 0.92em;
 }
 .xl {
-  font-size: clamp(3.5rem, 7.5vw, 8rem);
+  /* the 11vw cap keeps "SAT 16 JAN" inside a phone screen */
+  font-size: min(clamp(3.5rem, 7.5vw, 8rem), 11vw);
   font-variant-numeric: tabular-nums;
 }
 .lg {

@@ -59,11 +59,6 @@
   font-weight: 800;
   letter-spacing: -0.035em;
 }
-.note {
-  margin-top: 1.25rem;
-  color: var(--mute);
-  font-size: 0.875rem;
-}
 .photoGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));

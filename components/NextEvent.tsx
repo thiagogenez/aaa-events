@@ -69,8 +69,9 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
       <div className={s.heroText}>
         <p className={`${s.kicker} ${s.live} upcomingOnly`}>{kicker}</p>
         <p className={`${s.kicker} pastOnly`}>This night has happened</p>
-        <Flaps text={`${p.day} ${p.month}`} size="xl" />
-        <DateLine e={e} />
+        <Flaps text={[p.weekday, p.day, p.month].filter(Boolean).join(" ")} size="xl" />
+        {/* a pair carries each part's hours in its flyer captions; a single night shows them here */}
+        {!pair && <p className={`${s.dateSub} tnum`}>{hours(e)}</p>}
         <h1 id="next-title" className={s.title}>
           {e.title}
         </h1>
