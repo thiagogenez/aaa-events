@@ -22,7 +22,7 @@
     "@types/react-dom": "^19",
     "js-yaml": "^5.2.2",
     "tailwindcss": "^4",
-    "typescript": "^5",
+    "typescript": "^7",
     "wrangler": "^4.173.1"
   }
 }
