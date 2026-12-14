@@ -9,7 +9,8 @@ function Ra({ slug, who }: { slug: string; who: string }) {
   );
 }
 
-// Roster artists link to their AAA Artists page; anyone with an RA profile gets a small RA link.
+// Roster artists link to their AAA Artists page and carry a filled AAA badge; anyone with an RA
+// profile gets an outlined RA badge linking there.
 // A b2b billing with a list of RA slugs gets an RA link after each artist, in billing order.
 export function ArtistName({ a, className }: { a: Artist; className?: string }) {
   if (Array.isArray(a.ra)) {
@@ -32,9 +33,12 @@ export function ArtistName({ a, className }: { a: Artist; className?: string }) 
   return (
     <span className={className}>
       {a.aaa ? (
-        <a href={artistUrl(a.aaa)} {...EXTERNAL} className="underline decoration-1 underline-offset-4">
+        <a href={artistUrl(a.aaa)} {...EXTERNAL} className="roster">
           {a.name}
           <span className="sr-only"> on AAA Artists</span>
+          <span className="aaa" aria-hidden>
+            AAA
+          </span>
         </a>
       ) : (
         a.name

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Flaps } from "@/components/Flaps";
+import { Lasers } from "@/components/Lasers";
 import { Footer, Nav } from "@/components/Site";
+import { getEvents } from "@/lib/events";
 import { CONTACT_EMAIL } from "@/lib/site";
 import home from "../home.module.css";
 import { ContactForm } from "./ContactForm";
@@ -11,12 +14,19 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  // the page takes the light of the next night, like every other page
+  const glow = getEvents().find((e) => e.upcoming)?.glow ?? "#ffffff";
   return (
-    <div className={home.page}>
+    <div className={home.page} style={{ ["--glow" as string]: glow }}>
       <Nav current="contact" />
       <main id="content" className={s.main}>
+        <Lasers color={glow} origin={[0.2, 1.02]} beams={7} className={s.lasers} />
+        <div className={s.haze} aria-hidden />
         <div className={s.intro}>
-          <h1 className={s.title}>Say hello</h1>
+          <p className={home.kicker}>Contact</p>
+          <h1 className={s.title}>
+            <Flaps text="Say hello" size="lg" />
+          </h1>
           <p>
             An artist you want to hear at Fusion, an idea for a night, something we could do better: tell us. We read
             everything.

@@ -10,7 +10,7 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 // but only while it is on screen and the tab is visible. Reduced motion never animates.
 type Props = {
   text: string;
-  size?: "xl" | "md" | "sm" | "board";
+  size?: "xl" | "lg" | "md" | "sm" | "board";
   delay?: number;
   /** Pad with blank tiles to this many cells, so fields line up in columns like a real board. */
   width?: number;

@@ -31,6 +31,7 @@
 .gap {
   width: 0.35em;
 }
+.lg .cell,
 .md .cell,
 .sm .cell,
 .board .cell {
@@ -39,6 +40,9 @@
 .xl {
   font-size: clamp(3.5rem, 7.5vw, 8rem);
   font-variant-numeric: tabular-nums;
+}
+.lg {
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
 }
 .md {
   font-size: clamp(1.5rem, 3vw, 2.5rem);

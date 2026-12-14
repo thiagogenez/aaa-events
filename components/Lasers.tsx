@@ -7,6 +7,8 @@ type Props = {
   /** Two colours: beams pointing left take the first, beams pointing right the second. */
   colors?: [string, string];
   origin?: [number, number];
+  /** Where the beams start on narrow screens (under 800px), when the layout stacks. */
+  mobileOrigin?: [number, number];
   beams?: number;
   className?: string;
 };
@@ -17,7 +19,7 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 // a slow scan with the odd flicker. Canvas, additive blending, paused off-screen.
 // Reduced motion draws one still frame. With `colors`, a beam changes colour as the sweep
 // carries it across the middle, so each side of the stage has its own light.
-export function Lasers({ color = "#ffffff", colors, origin = [0.5, 1.02], beams = 9, className }: Props) {
+export function Lasers({ color = "#ffffff", colors, origin = [0.5, 1.02], mobileOrigin, beams = 9, className }: Props) {
   const [left, right] = colors ?? [color, color];
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -49,8 +51,9 @@ export function Lasers({ color = "#ffffff", colors, origin = [0.5, 1.02], beams 
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
-      const ox = origin[0] * w;
-      const oy = origin[1] * h;
+      const [fx, fy] = mobileOrigin && w < 800 ? mobileOrigin : origin;
+      const ox = fx * w;
+      const oy = fy * h;
       const len = Math.hypot(w, h) * 1.2;
       const sweep = Math.sin(t / 5200) * 0.32;
 
@@ -112,7 +115,7 @@ export function Lasers({ color = "#ffffff", colors, origin = [0.5, 1.02], beams 
       ro.disconnect();
       io.disconnect();
     };
-  }, [left, right, origin, beams]);
+  }, [left, right, origin, mobileOrigin, beams]);
 
   return <canvas ref={ref} aria-hidden className={className} />;
 }

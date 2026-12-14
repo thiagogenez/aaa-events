@@ -113,14 +113,18 @@ export default async function EventPage({ params }: Props) {
           {e.upcoming && <Facts e={e} />}
           <div className={s.rooms}>
             {e.rooms.map((r, j) => (
-              <div key={r.name ?? j} className={s.room}>
+              <div key={r.name ?? j} className={s.room} style={{ ["--glow" as string]: r.glow ?? e.glow }}>
                 {(r.name || r.room) && (
-                  <h3 className="label">
-                    {[r.name, r.room, r.start && (r.end ? `${r.start} to ${r.end}` : `from ${r.start}`)]
-                      .filter(Boolean)
-                      .join(" · ")}
-                    {r.note && <span className={s.roomNote}>{r.note}</span>}
-                  </h3>
+                  <header className={s.roomHead}>
+                    <h3>
+                      <Flaps text={r.name ?? e.title} size="board" delay={j * 3} still={!e.upcoming} />
+                    </h3>
+                    <p className="label tnum">
+                      {[r.room, r.start && (r.end ? `${r.start} to ${r.end}` : `from ${r.start}`), r.note]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </header>
                 )}
                 <ul>
                   {r.lineup.map((a) => (
@@ -133,8 +137,8 @@ export default async function EventPage({ params }: Props) {
             ))}
           </div>
           <p className={s.note}>
-            Underlined names are on the AAA Artists roster. <span className="ra">RA</span> opens the artist&apos;s RA
-            profile.
+            <span className="aaa">AAA</span> the artist is on the AAA Artists roster.{" "}
+            <span className="ra">RA</span> opens their RA profile.
           </p>
         </section>
 

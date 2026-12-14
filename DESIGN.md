@@ -204,7 +204,7 @@ The home hero date is `16 JAN` in split-flap cells at the xl size: each characte
 Past events as a grid of 4:5 slabs (minimum 220px): near-black (#0b0b0b) with a hairline outline and a pool of the night's `--glow`, the day and month on one line at the foot so the flyer's own name stays visible, the flyer screened at 60% with most of its colour drained behind a huge day number (full colour by default on touch screens, which have no hover), month and year as a label at the foot, title and place underneath. On hover or focus the outline takes `--glow` and the flyer returns to full colour. Slabs are flat: no radius, no shadow. They are the one place content sits in a block, by Paul's choice.
 
 ### Crowd Photo
-Every hero sits on an official photo with people in it (the event's `cover`, or the shared crowd shot), pushed down to 70% brightness and covered by a left-to-right black shade so the text keeps contrast. The lasers and haze draw on top of it.
+Every hero sits on an official photo with people in it (the event's `cover`, or the shared crowd shot: a still of the floor under lasers from the XOYO night video), pushed down to 70% brightness and covered by a left-to-right black shade so the text keeps contrast. The lasers and haze draw on top of it.
 
 ### RA Badge
 A small outlined "RA" after an artist's name links to their RA profile (0.65rem, 700, hairline border that turns ink on hover, with its hit area padded out to about 40px). It is the only text below 0.75rem and only ever appears next to a name.
@@ -216,7 +216,10 @@ The flyer rendered as light: the art screened onto the black with a radial edge 
 The hero of the home page and every event page: display date, metadata label, event title, venue line, lineup or facts, actions, with the flyer at the right on a 7/5 split, haze pools behind, and the laser fan when the night is upcoming.
 
 ### Lineup Rooms
-Event page lineups in auto-fit columns (minimum 16rem), each with an optional room label over a hairline-ruled list. Headliners jump to the large lineup size. Artists on the AAA Artists roster are underlined (1px, 4px offset) and link out; the rest are plain text.
+Event page lineups in auto-fit columns (minimum 20rem). Each room opens like a board: its part name on board tiles, a smoke label with room, hours and note, and a 3px bar on the left in the room's own colour (`glow`). Artists sit in hairline-ruled rows at 1.375rem/700; headliners jump to display size. A roster artist's name links to AAA Artists and carries a small filled AAA badge; an outlined RA badge links to RA. A one-line legend explains both.
+
+### Contact Page
+The contact intro takes the light of the next night: a seven-beam laser fan at 55% and a haze pool in the next event's `glow` behind it, a "Contact" square-marker kicker, and "SAY HELLO" on split-flap tiles (`Flaps`, lg).
 
 ### Footer
 About and Contact on the 7/5 split: the contact email, a line pointing to the contact form, social links as a hairline-ruled list with right-aligned arrows that take the page's `--glow` on hover, and a base line with the wordmark, the Privacy link and the cities as a label.

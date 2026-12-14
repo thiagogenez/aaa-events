@@ -54,7 +54,13 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
       <img src={e.cover ?? CROWD_PHOTO} alt="" className={s.photo} fetchPriority="high" />
       <div className={s.shade} aria-hidden />
       {pair ? (
-        <Lasers colors={[pair[0].glow!, pair[1].glow!]} origin={[0.72, 1.04]} beams={11} className={s.lasers} />
+        <Lasers
+          colors={[pair[0].glow!, pair[1].glow!]}
+          origin={[0.72, 1.04]}
+          mobileOrigin={[0.5, 1.01]}
+          beams={11}
+          className={s.lasers}
+        />
       ) : (
         <Lasers color={e.glow} origin={[0.74, 1.04]} className={s.lasers} />
       )}

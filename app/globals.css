@@ -85,6 +85,27 @@ a.ra::after {
   border-color: var(--ink);
 }
 
+/* Roster artists: the name links to AAA Artists, marked by a filled AAA badge. */
+a.roster {
+  text-decoration: none;
+}
+a.roster:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.aaa {
+  display: inline-block;
+  margin-left: 0.45em;
+  padding: 0.2em 0.4em;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  vertical-align: 0.2em;
+}
+
 /* Set by StaleGuard when the next event's date has passed since the last build. */
 .pastOnly {
   display: none !important;
