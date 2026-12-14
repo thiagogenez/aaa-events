@@ -36,7 +36,7 @@ glow: "#fd5e01" # flyer's dominant colour, used for light spill
 sources:
   - https://ra.co/events/2412915
   - https://www.skiddle.com/whats-on/London/XOYO/AAA-Fusion-presents-Daxson-extended-set-plus-support/42326656/
-cover: /events/2026-08-22-fusion-daxson/photos/04.webp
+cover: /events/2026-08-22-fusion-daxson/crowd.webp # still from the XOYO night video, Instagram post DcyuofCsI8Y
 photos:
   - /events/2026-08-22-fusion-daxson/photos/01.webp
   - /events/2026-08-22-fusion-daxson/photos/02.webp

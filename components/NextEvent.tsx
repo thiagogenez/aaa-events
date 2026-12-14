@@ -27,7 +27,7 @@ function Tickets({ e }: { e: AAAEvent }) {
 // "Saturday 16 January 2027 · 14:00 to 02:00", breaking between the two halves, never inside them.
 export function DateLine({ e }: { e: AAAEvent }) {
   return (
-    <p className={`${s.dateSub} label tnum`}>
+    <p className={`${s.dateSub} tnum`}>
       <span>{longDate(e)}</span>
       <span className={s.dot} aria-hidden>
         {" · "}
@@ -54,17 +54,24 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
       <img src={e.cover ?? CROWD_PHOTO} alt="" className={s.photo} fetchPriority="high" />
       <div className={s.shade} aria-hidden />
       {pair ? (
-        <Lasers colors={[pair[0].glow!, pair[1].glow!]} origin={[0.72, 1.04]} beams={11} className={s.lasers} />
+        <Lasers
+          colors={[pair[0].glow!, pair[1].glow!]}
+          origin={[0.72, 1.04]}
+          mobileOrigin={[0.5, 1.01]}
+          beams={11}
+          className={s.lasers}
+        />
       ) : (
         <Lasers color={e.glow} origin={[0.74, 1.04]} className={s.lasers} />
       )}
       <div className={s.haze} aria-hidden />
 
       <div className={s.heroText}>
-        <p className={`${s.kicker} upcomingOnly`}>{kicker}</p>
+        <p className={`${s.kicker} ${s.live} upcomingOnly`}>{kicker}</p>
         <p className={`${s.kicker} pastOnly`}>This night has happened</p>
-        <Flaps text={`${p.day} ${p.month}`} size="xl" />
-        <DateLine e={e} />
+        <Flaps text={[p.weekday, p.day, p.month].filter(Boolean).join(" ")} size="xl" />
+        {/* a pair carries each part's hours in its flyer captions; a single night shows them here */}
+        {!pair && <p className={`${s.dateSub} tnum`}>{hours(e)}</p>}
         <h1 id="next-title" className={s.title}>
           {e.title}
         </h1>
@@ -124,7 +131,7 @@ export function Timetable({ e, later = [] }: { e: AAAEvent; later?: AAAEvent[] }
       <ul>
         {e.rooms.map((r, i) => (
           <li key={r.name ?? i} className={s.row}>
-            <span className={s.group}>
+            <span className={`${s.group} ${s.times}`}>
               {r.start ? <Flaps text={r.start} size="board" delay={i * 4} /> : <span className="tbc">{TBC}</span>}
               <span className={s.sep} aria-hidden>
                 -

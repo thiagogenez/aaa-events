@@ -35,7 +35,7 @@
   pointer-events: none;
   z-index: -1;
   background:
-    linear-gradient(to right, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.65)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0.7)),
     linear-gradient(to top, #000 1%, transparent 30%);
 }
 .lasers {
@@ -81,7 +81,7 @@
   display: contents;
 }
 .pairItem figcaption {
-  color: var(--mute);
+  color: var(--ink);
   text-align: center;
 }
 /* both flyers in the same 4:5 frame, centred, so their artwork sits at the same height */
@@ -111,18 +111,28 @@
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.5rem;
-  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
-/* the logo's filled square, as a marker */
+/* a white light before the kicker; on the next event it blinks like a gate's boarding light */
 .kicker::before {
   content: "";
-  width: 0.85em;
-  height: 0.85em;
-  background: var(--glow);
-  box-shadow: 0 0 18px var(--glow);
+  width: 0.6em;
+  height: 0.6em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.live::before {
+  box-shadow: 0 0 10px var(--ink);
+  animation: boarding 1.6s ease-in-out infinite;
+}
+@keyframes boarding {
+  50% {
+    opacity: 0.15;
+  }
 }
 
 .date {
@@ -134,14 +144,21 @@
 }
 .dateSub {
   margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--mute);
+}
+/* over a photo, grey text goes muddy: keep the hero's supporting lines white */
+.hero .dateSub,
+.hero .where {
+  color: var(--ink);
 }
 .dateSub > span {
   white-space: nowrap;
 }
 .title {
   margin-top: 1.75rem;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -205,7 +222,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 2rem;
@@ -223,7 +240,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-bottom: 2rem;
@@ -248,6 +265,10 @@
   align-items: center;
   gap: 0.9rem;
   white-space: nowrap;
+}
+/* the hours light up in board amber, as on a departures board; the rest stays white */
+.times {
+  color: #ffb000;
 }
 .sep {
   color: var(--mute);
@@ -294,7 +315,7 @@
   margin-bottom: 2rem;
 }
 .archiveHead h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.035em;
 }
@@ -382,8 +403,9 @@
     min-height: auto;
     padding-top: 2.5rem;
   }
+  /* on a phone, keep the DJ and the crowd visible behind the text, darkening only towards the flyers */
   .shade {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.7) 60%, #000);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.85) 75%, #000);
   }
   .flyer {
     height: 62vh;
@@ -393,7 +415,8 @@
     grid-template-columns: 1fr;
   }
   .photo {
-    object-position: center bottom;
+    height: 70%;
+    object-position: 45% 40%;
   }
   .actions > *,
   .boardFoot > a,

@@ -83,10 +83,10 @@ export function Footer({ current }: { current?: Page }) {
       <div className={s.base}>
         <img src="/brand/logo-wordmark.png" alt="" className={s.wordmark} />
         <p className={`${s.baseLinks} label`}>
+          <span>© {new Date().getFullYear()} AAA Artists and Events Ltd</span>
           <a href="/privacy" {...(current === "privacy" ? { "aria-current": "page" as const } : {})}>
             Privacy
           </a>
-          <span>London · Amsterdam</span>
         </p>
       </div>
     </footer>

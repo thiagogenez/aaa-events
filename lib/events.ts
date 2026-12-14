@@ -60,4 +60,4 @@ export const artistUrl = (slug: string) => `https://aaaartists.co/artist/${slug}
 export const raUrl = (slug: string) => `https://ra.co/dj/${slug}`;
 
 // A crowd shot from an AAA night, behind any hero whose event has no `cover` of its own.
-export const CROWD_PHOTO = "/events/2026-01-17-fusion-meets-high-voltage/photos/02.webp";
+export const CROWD_PHOTO = "/events/2026-08-22-fusion-daxson/crowd.webp"; // a still from the XOYO night video on Instagram (post DcyuofCsI8Y)

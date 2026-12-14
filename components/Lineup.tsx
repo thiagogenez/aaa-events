@@ -1,45 +1,31 @@
+import { Arrow } from "@/components/Arrow";
 import { EXTERNAL } from "@/lib/site";
 import { type Artist, artistUrl, raUrl } from "@/lib/events";
 
-function Ra({ slug, who }: { slug: string; who: string }) {
-  return (
-    <a href={raUrl(slug)} {...EXTERNAL} className="ra" aria-label={`${who} on RA`}>
-      RA
-    </a>
-  );
-}
-
-// Roster artists link to their AAA Artists page; anyone with an RA profile gets a small RA link.
-// A b2b billing with a list of RA slugs gets an RA link after each artist, in billing order.
-export function ArtistName({ a, className }: { a: Artist; className?: string }) {
+// The artist's name, then a quiet line of outbound links under it: "AAA Artists" for roster
+// artists, "RA" for anyone with an RA profile. A b2b billing with a list of RA slugs gets one
+// "RA <name>" link per artist, in billing order.
+export function ArtistName({ a }: { a: Artist }) {
+  const links: [string, string, string][] = [];
+  if (a.aaa) links.push(["AAA Artists", artistUrl(a.aaa), `${a.name} on AAA Artists`]);
   if (Array.isArray(a.ra)) {
-    const parts = a.name.split(/( b2b | x )/i); // [artist, separator, artist, ...]
-    return (
-      <span className={className}>
-        {parts.map((p, i) =>
-          i % 2 ? (
-            p
-          ) : (
-            <span key={p}>
-              {p}
-              {a.ra?.[i / 2] && <Ra slug={a.ra[i / 2]} who={p} />}
-            </span>
-          ),
-        )}
-      </span>
-    );
+    const names = a.name.split(/ b2b | x /i);
+    a.ra.forEach((slug, i) => links.push([`RA ${names[i]}`, raUrl(slug), `${names[i]} on RA`]));
+  } else if (a.ra) {
+    links.push(["RA", raUrl(a.ra), `${a.name} on RA`]);
   }
   return (
-    <span className={className}>
-      {a.aaa ? (
-        <a href={artistUrl(a.aaa)} {...EXTERNAL} className="underline decoration-1 underline-offset-4">
-          {a.name}
-          <span className="sr-only"> on AAA Artists</span>
-        </a>
-      ) : (
-        a.name
+    <>
+      <span className="artist">{a.name}</span>
+      {links.length > 0 && (
+        <span className="artistLinks label">
+          {links.map(([text, href, label]) => (
+            <a key={href} href={href} {...EXTERNAL} aria-label={label}>
+              {text} <Arrow />
+            </a>
+          ))}
+        </span>
       )}
-      {a.ra && <Ra slug={a.ra} who={a.name} />}
-    </span>
+    </>
   );
 }

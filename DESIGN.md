@@ -189,22 +189,22 @@ Square, white, uppercase and loud enough to find in the dark.
 A single bar: the square logo at 56px (inverted to white) on the left, label-style links on the right in smoke, 44px tall targets, hover to haze white over 0.2s. A hairline closes it off. Outbound links carry the arrow icon.
 
 ### Two-part Hero (signature)
-When the next event has two parts with their own `glow` (day party, after party), the hero shows both flyers side by side on the 5/7 split, each captioned with its part and hours, and a single laser fan rises between them. Each beam takes the colour of the flyer it points at, each part's `glow` sampled from its own flyer (for Chasing Dreams 360: the orange ring of the day party flyer, the blue of the After Dark flyer), blending as the sweep carries it across the middle. Two haze pools sit under the flyers in the same colours. A part without its own flyer shows a dashed `[TBC]` frame.
+When the next event has two parts with their own `glow` (day party, after party), the hero shows both flyers side by side on the 5/7 split, each captioned with its part and hours, and a single laser fan rises between them. Each beam takes the colour of the flyer it points at, each part's `glow` sampled from its own flyer (for Chasing Dreams 360: the orange ring of the day party flyer, the blue of the After Dark flyer), blending as the sweep carries it across the middle. Two haze pools sit under the flyers in the same colours. The kicker carries a small white light that blinks slowly on the next event, like a gate's boarding light (static on other pages, off under reduced motion). A part without its own flyer shows a dashed `[TBC]` frame.
 
 ### Departures Board (signature)
-Under the hero, "Timetable" (with the long date as a smoke label) lists each part of the next event on one line, read like a flight: start, end, part name and destination (the venue), all in larger board tiles (`Flaps`, board size, #1c1c1c with a faint hairline) separated by plain hyphens in smoke. Part names are padded with blank tiles to the longest one, so the hyphens and the venue line up in columns, and the room sits right-aligned as a smoke label. Under 800px a line breaks cleanly into the two halves (`14:00 - 22:00`, then `DAY PARTY - EGG LONDON`) with the room under them. Later upcoming nights follow as one linked line each. Under the board sit the ticket buttons again and any room notes ("After party: Included in the ticket").
+Under the hero, "Timetable" (with the long date as a smoke label) lists each part of the next event on one line, read like a flight: start, end, part name and destination (the venue), all in larger board tiles (`Flaps`, board size, #1c1c1c with a faint hairline) separated by plain hyphens in smoke. The start and end times glow board amber (#ffb000), the one place that colour appears; the part and venue stay white. Part names are padded with blank tiles to the longest one, so the hyphens and the venue line up in columns, and the room sits right-aligned as a smoke label. Under 800px a line breaks cleanly into the two halves (`14:00 - 22:00`, then `DAY PARTY - EGG LONDON`) with the room under them. Later upcoming nights follow as one linked line each. Under the board sit the ticket buttons again and any room notes ("After party: Included in the ticket").
 
 ### Shared Next-event Hero
-The home page and every upcoming event's own page render the same hero and board (`components/NextEvent.tsx`): split-flap date, long date and hours, title, place and series, Skiddle as the primary button with RA beside it, and on home a plain underlined "The night in full" link. Past events use the same split-flap date ("22 AUG"), held still, under a "Past event" kicker, with no lasers and an RA listing link. `StaleGuard` hides the tickets and "Our next event" in the browser once the date has passed, until the next build moves the night into the archive.
+The home page and every upcoming event's own page render the same hero and board (`components/NextEvent.tsx`): split-flap date with the weekday (`SAT 16 JAN`, nothing repeated under it: a night of two parts shows each part's hours in its flyer caption, a single night shows its hours on a line under the tiles), title, place and series, Skiddle as the primary button with RA beside it, and on home a plain underlined "The night in full" link. Past events use the same split-flap date ("22 AUG"), held still, under a "Past event" kicker, with no lasers and an RA listing link. `StaleGuard` hides the tickets and "Our next event" in the browser once the date has passed, until the next build moves the night into the archive.
 
 ### Split-flap Date
-The home hero date is `16 JAN` in split-flap cells at the xl size: each character on a #141414 cell with a 1px black seam across the middle, cycling through glyphs before it settles. Every flap on the page flips again on the turn of each minute, like a board refreshing, but only while on screen and with the tab visible. Reduced motion shows the final text at once and never animates. It never wraps.
+The home hero date is `SAT 16 JAN` in split-flap cells at the xl size, capped at 11vw so it fits a phone: each character on a #141414 cell with a 1px black seam across the middle, cycling through glyphs before it settles. Every flap on the page flips again on the turn of each minute, like a board refreshing, but only while on screen and with the tab visible. Reduced motion shows the final text at once and never animates. It never wraps.
 
 ### Archive Slab (signature)
 Past events as a grid of 4:5 slabs (minimum 220px): near-black (#0b0b0b) with a hairline outline and a pool of the night's `--glow`, the day and month on one line at the foot so the flyer's own name stays visible, the flyer screened at 60% with most of its colour drained behind a huge day number (full colour by default on touch screens, which have no hover), month and year as a label at the foot, title and place underneath. On hover or focus the outline takes `--glow` and the flyer returns to full colour. Slabs are flat: no radius, no shadow. They are the one place content sits in a block, by Paul's choice.
 
 ### Crowd Photo
-Every hero sits on an official photo with people in it (the event's `cover`, or the shared crowd shot), pushed down to 70% brightness and covered by a left-to-right black shade so the text keeps contrast. The lasers and haze draw on top of it.
+Every hero sits on an official photo with people in it (the event's `cover`, or the shared crowd shot: a still of the floor under lasers from the XOYO night video), pushed down to 70% brightness and covered by a left-to-right black shade so the text keeps contrast. The lasers and haze draw on top of it.
 
 ### RA Badge
 A small outlined "RA" after an artist's name links to their RA profile (0.65rem, 700, hairline border that turns ink on hover, with its hit area padded out to about 40px). It is the only text below 0.75rem and only ever appears next to a name.
@@ -216,10 +216,13 @@ The flyer rendered as light: the art screened onto the black with a radial edge 
 The hero of the home page and every event page: display date, metadata label, event title, venue line, lineup or facts, actions, with the flyer at the right on a 7/5 split, haze pools behind, and the laser fan when the night is upcoming.
 
 ### Lineup Rooms
-Event page lineups in auto-fit columns (minimum 16rem), each with an optional room label over a hairline-ruled list. Headliners jump to the large lineup size. Artists on the AAA Artists roster are underlined (1px, 4px offset) and link out; the rest are plain text.
+Event page lineups in auto-fit columns (minimum 20rem). Each room opens like a board: its part name on board tiles, a smoke label with room, hours and note, and a 3px bar on the left in the room's own colour (`glow`). Artists sit in hairline-ruled rows at 1.375rem/700; headliners jump to display size. Under each name sits a quiet smoke label line of outbound links: "AAA Artists" for roster artists and "RA" for anyone with an RA profile; a b2b billing gets one "RA <name>" link per artist. The links name their destination, so no legend is needed.
+
+### Contact Page
+The contact intro takes the light of the next night: a seven-beam laser fan at 55% and a haze pool in the next event's `glow` behind it, a "Contact" square-marker kicker, and "SAY HELLO" on split-flap tiles (`Flaps`, lg).
 
 ### Footer
-About and Contact on the 7/5 split: the contact email, a line pointing to the contact form, social links as a hairline-ruled list with right-aligned arrows that take the page's `--glow` on hover, and a base line with the wordmark, the Privacy link and the cities as a label.
+About and Contact on the 7/5 split: the contact email, a line pointing to the contact form, social links as a hairline-ruled list with right-aligned arrows that take the page's `--glow` on hover, and a base line with the wordmark, the copyright line (© year, AAA Artists and Events Ltd) and the Privacy link.
 
 ### Contact Form
 Name and email side by side, the topic as a row of square toggles (selected is ink on void), an optional artist field that appears only for "Artist suggestion", the message, a privacy line and the ink submit button. Inputs are #0b0b0b with a hairline border that turns ink on focus and red only after the user has interacted with an invalid field.
@@ -233,7 +236,7 @@ Gaps in real data are shown as `[TBC]` with a 1px dashed outline in the current 
 - **Do** set `--glow` from the event's `glow` on the page wrapper and on every archive row, and let lasers, haze, scan beams and link hovers read from it.
 - **Do** keep the background pure void black with the 12-column hairline grid behind every page (4 columns under 800px).
 - **Do** set dates as day.month in tabular figures, at display scale (800, -0.04em) in the hero.
-- **Do** use the uppercase label (0.75rem, 600, 0.18em) for navigation, metadata and captions, and never smaller than 0.75rem (the RA badge is the one exception).
+- **Do** use the uppercase label (0.75rem, 600, 0.18em) for navigation, metadata and captions, and never smaller than 0.75rem.
 - **Do** render flyers through the Flyer treatment: screen blend, dissolving mask, blurred spill.
 - **Do** keep past flyers greyscale at rest and restore colour on hover or focus.
 - **Do** honour reduced motion: one still laser frame, no scan, no transitions.
