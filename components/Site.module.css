@@ -1,0 +1,126 @@
+.nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.logo img {
+  width: 56px;
+  height: auto;
+  filter: invert(1);
+}
+.nav nav {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.nav nav a {
+  color: var(--mute);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  transition: color 0.2s;
+}
+.nav nav a:hover {
+  color: var(--ink);
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 3rem var(--gutter);
+  padding: 5rem var(--gutter) 2rem;
+  border-top: 1px solid var(--line);
+}
+.heading {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.about p {
+  max-width: 40rem;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.email {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+.note {
+  color: var(--mute);
+  margin-top: 0.5rem;
+}
+.note a {
+  color: var(--ink);
+}
+.baseLinks {
+  display: flex;
+  gap: 2rem;
+}
+.baseLinks a {
+  text-decoration: none;
+}
+.baseLinks a:hover {
+  color: var(--ink);
+}
+.socials {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.socials a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 600;
+}
+.socials a:hover {
+  color: var(--glow, var(--ink));
+}
+.base {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+  align-items: end;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+}
+.wordmark {
+  height: 48px;
+  width: auto;
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+@media (max-width: 800px) {
+  .hideSmall {
+    display: none !important;
+  }
+  .logo img {
+    width: 44px;
+  }
+  .nav nav {
+    gap: 1.25rem;
+  }
+  .nav nav a {
+    white-space: nowrap;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+  }
+}

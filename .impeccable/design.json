@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "title": "Design System: AAA Events",
+  "extensions": {
+    "colorMeta": {
+      "void-black": {
+        "role": "neutral",
+        "displayName": "Void Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#141414",
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#cfcfcf"
+        ]
+      },
+      "haze-white": {
+        "role": "primary",
+        "displayName": "Haze White",
+        "canonical": "#f2f2f2",
+        "tonalRamp": [
+          "#141414",
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "hot-white": {
+        "role": "primary",
+        "displayName": "Hot White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#141414",
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#ffffff"
+        ]
+      },
+      "smoke": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "canonical": "rgba(242, 242, 242, 0.64)",
+        "tonalRamp": [
+          "rgba(242,242,242,0.08)",
+          "rgba(242,242,242,0.14)",
+          "rgba(242,242,242,0.24)",
+          "rgba(242,242,242,0.36)",
+          "rgba(242,242,242,0.48)",
+          "rgba(242,242,242,0.64)",
+          "rgba(242,242,242,0.80)",
+          "rgba(242,242,242,0.92)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(242, 242, 242, 0.14)",
+        "tonalRamp": [
+          "rgba(242,242,242,0.04)",
+          "rgba(242,242,242,0.08)",
+          "rgba(242,242,242,0.14)",
+          "rgba(242,242,242,0.24)",
+          "rgba(242,242,242,0.36)",
+          "rgba(242,242,242,0.48)",
+          "rgba(242,242,242,0.64)",
+          "rgba(242,242,242,0.80)"
+        ]
+      }
+    },
+    "glow": {
+      "source": "data/events/*.yml `glow` (flyer's dominant colour, hex)",
+      "customProperty": "--glow",
+      "fallback": "#ffffff",
+      "shippedValues": [
+        "#c21ee0",
+        "#b026d6",
+        "#9c4fb5",
+        "#fd5e01",
+        "#4a24e0",
+        "#e6bf10",
+        "#e2701c"
+      ],
+      "uses": [
+        "laser fan",
+        "hero haze pools (22% and 9% via color-mix)",
+        "archive row scan beam",
+        "footer social link hover"
+      ]
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Date",
+        "purpose": "The event date as day.month in tabular figures, hero only. 30vw under 800px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Event title, section heads and footer heads."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The About paragraph, max 40rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Archive row titles and pager links."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; inline lineups at line-height 1.7, max 40rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked label for nav, metadata, captions; 700 on buttons. Never below 0.75rem."
+      }
+    },
+    "shadows": [
+      {
+        "name": "scan-beam",
+        "value": "0 0 12px 2px var(--glow)",
+        "purpose": "Emitted light on the 1px scan line crossing an archive row on hover or focus. Not elevation."
+      },
+      {
+        "name": "flyer-spill",
+        "value": "filter: blur(70px) saturate(1.6); opacity: 0.45; transform: scale(1.35); mix-blend-mode: screen",
+        "purpose": "Blurred copy of the flyer spilling its colour around the art."
+      },
+      {
+        "name": "hero-haze",
+        "value": "radial-gradient(ellipse 60% 55% at 74% 100%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 70%), radial-gradient(ellipse 55% 45% at 22% 62%, color-mix(in srgb, var(--glow) 9%, transparent), transparent 75%)",
+        "purpose": "Two haze pools behind the hero."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Background, border and text colour changes on buttons and links."
+      },
+      {
+        "name": "thumb-wake",
+        "value": "filter 0.3s",
+        "purpose": "Archive thumbnail from greyscale to colour."
+      },
+      {
+        "name": "scan",
+        "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Scan beam crossing an archive row."
+      },
+      {
+        "name": "laser-sweep",
+        "value": "sin(t / 5200) * 0.32 rad",
+        "purpose": "Slow sweep of the laser fan, with per-beam flicker between 50% and 100%; paused off-screen, one still frame under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small",
+        "value": "800px",
+        "purpose": "Single breakpoint (max-width). First-pass mobile."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "First ticket link: square haze white block, label type at 700.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Tickets on RA <svg viewBox=\"0 0 10 10\" width=\"0.8em\" height=\"0.8em\" aria-hidden=\"true\"><path d=\"M2 8 8 2M3.5 2H8v4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:0.6em;min-height:3rem;padding:0 1.5rem;background:var(--ink,#f2f2f2);color:var(--bg,#000);font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:0;transition:background-color 0.2s}.ds-btn-primary:hover{background:#fff}.ds-btn-primary:focus-visible{outline:2px solid var(--ink,#f2f2f2);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions: hairline border on black.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Full lineup</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:0.6em;min-height:3rem;padding:0 1.5rem;background:var(--bg,#000);color:var(--ink,#f2f2f2);border:1px solid var(--line,rgba(242,242,242,0.14));font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;border-radius:0;transition:border-color 0.2s}.ds-btn-ghost:hover{border-color:var(--ink,#f2f2f2)}.ds-btn-ghost:focus-visible{outline:2px solid var(--ink,#f2f2f2);outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Logo left, smoke label links right, hairline below.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-logo\">AAA</span><nav><a href=\"#\">Next</a><a href=\"#\">Archive</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem clamp(1rem,3vw,2.5rem);background:#000;border-bottom:1px solid var(--line,rgba(242,242,242,0.14));font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif}.ds-nav-logo{color:#f2f2f2;font-weight:800;letter-spacing:-0.03em}.ds-nav nav{display:flex;gap:clamp(1.25rem,3vw,2.5rem)}.ds-nav nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute,rgba(242,242,242,0.64));font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:color 0.2s}.ds-nav nav a:hover{color:var(--ink,#f2f2f2)}.ds-nav nav a:focus-visible{outline:2px solid #f2f2f2;outline-offset:3px}"
+    },
+    {
+      "name": "Archive Row",
+      "kind": "custom",
+      "refersTo": "archive-row",
+      "description": "Departures-board row; greyscale thumb wakes and a glow beam scans on hover.",
+      "html": "<a class=\"ds-row\" href=\"#\" style=\"--glow:#e6bf10\"><span class=\"ds-row-date\">23.10</span><span class=\"ds-row-title\">High Voltage x Critical Sounds<small>ADE Label Showcase</small></span><span class=\"ds-row-place\">The Tequila Club, Amsterdam</span><span class=\"ds-row-thumb\"></span></a>",
+      "css": ".ds-row{position:relative;display:grid;grid-template-columns:6.5rem minmax(0,2fr) minmax(0,1.4fr) 56px;gap:1.5rem;align-items:center;padding:1.1rem 0;border-top:1px solid rgba(242,242,242,0.14);background:#000;color:#f2f2f2;text-decoration:none;overflow:hidden;font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif}.ds-row::after{content:\"\";position:absolute;top:0;bottom:0;left:-10%;width:1px;background:var(--glow,#f2f2f2);box-shadow:0 0 12px 2px var(--glow,#f2f2f2);opacity:0}.ds-row:hover::after,.ds-row:focus-visible::after{opacity:1;animation:ds-scan 0.8s cubic-bezier(0.16,1,0.3,1) forwards}@keyframes ds-scan{to{left:110%}}.ds-row-date{font-size:1.75rem;font-weight:700;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}.ds-row-title{display:flex;flex-direction:column;gap:0.35rem;font-size:1.125rem;font-weight:700}.ds-row-title small{color:rgba(242,242,242,0.64);font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}.ds-row-place{color:rgba(242,242,242,0.64)}.ds-row-thumb{width:56px;height:56px;background:var(--glow,#555);filter:grayscale(1) brightness(0.7);transition:filter 0.3s}.ds-row:hover .ds-row-thumb,.ds-row:focus-visible .ds-row-thumb{filter:none}.ds-row:focus-visible{outline:2px solid #f2f2f2;outline-offset:3px}"
+    },
+    {
+      "name": "Flyer",
+      "kind": "custom",
+      "refersTo": "flyer",
+      "description": "Flyer as light: screen blend, dissolving mask, blurred colour spill.",
+      "html": "<figure class=\"ds-flyer\" style=\"--glow:#e2701c\"><div class=\"ds-flyer-spill\"></div><div class=\"ds-flyer-art\">FLYER</div></figure>",
+      "css": ".ds-flyer{display:grid;place-items:center;grid-template:100%/100%;width:16rem;height:20rem;margin:0;background:#000}.ds-flyer-spill,.ds-flyer-art{grid-area:1/1;width:70%;height:80%}.ds-flyer-spill{background:var(--glow);transform:scale(1.35);filter:blur(70px) saturate(1.6);opacity:0.45;mix-blend-mode:screen}.ds-flyer-art{position:relative;display:grid;place-items:center;background:radial-gradient(circle,var(--glow),#000 75%);color:#fff;font:800 1.5rem system-ui,sans-serif;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}"
+    },
+    {
+      "name": "Display Date",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Hero date with its metadata label, over haze in the event's glow.",
+      "html": "<div class=\"ds-hero\" style=\"--glow:#e2701c\"><p class=\"ds-hero-date\">16.01</p><p class=\"ds-hero-meta\">Next night · Sat 2027 · 14:00 to 02:00</p></div>",
+      "css": ".ds-hero{padding:2rem clamp(1rem,3vw,2.5rem);color:#f2f2f2;font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif;background:radial-gradient(ellipse 60% 55% at 74% 100%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 70%),linear-gradient(to right,rgba(242,242,242,0.14) 1px,transparent 1px) 0 0/calc(100%/12) 100%,#000}.ds-hero p{margin:0}.ds-hero-date{font-size:clamp(4rem,12vw,8rem);font-weight:800;line-height:0.82;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;margin-bottom:1rem}.ds-hero-meta{margin-top:1rem;color:rgba(242,242,242,0.64);font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Lineup Room",
+      "kind": "custom",
+      "refersTo": "lineup-room",
+      "description": "Room label over a hairline-ruled list; headliner large; roster names underlined.",
+      "html": "<div class=\"ds-room\"><h3>Main room</h3><ul><li class=\"ds-headliner\"><a href=\"#\">Xijaro &amp; Pitch</a></li><li>Driftmoon</li><li><a href=\"#\">C-Systems</a></li></ul></div>",
+      "css": ".ds-room{width:18rem;background:#000;color:#f2f2f2;font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif}.ds-room h3{margin:0;padding-bottom:0.9rem;border-bottom:1px solid rgba(242,242,242,0.14);color:rgba(242,242,242,0.64);font-size:0.75rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase}.ds-room ul{list-style:none;margin:0;padding:0}.ds-room li{padding:0.75rem 0;border-bottom:1px solid rgba(242,242,242,0.14);font-size:1.25rem;font-weight:600;letter-spacing:-0.01em}.ds-room li.ds-headliner{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.03em}.ds-room a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.ds-room a:focus-visible{outline:2px solid #f2f2f2;outline-offset:3px}"
+    },
+    {
+      "name": "Social Links",
+      "kind": "custom",
+      "refersTo": "social-list",
+      "description": "Hairline-ruled outbound list; hover takes the page glow.",
+      "html": "<ul class=\"ds-socials\" style=\"--glow:#c21ee0\"><li><a href=\"#\">Instagram <svg viewBox=\"0 0 10 10\" width=\"0.8em\" height=\"0.8em\" aria-hidden=\"true\"><path d=\"M2 8 8 2M3.5 2H8v4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"square\"/></svg></a></li><li><a href=\"#\">RA <svg viewBox=\"0 0 10 10\" width=\"0.8em\" height=\"0.8em\" aria-hidden=\"true\"><path d=\"M2 8 8 2M3.5 2H8v4.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"square\"/></svg></a></li></ul>",
+      "css": ".ds-socials{width:20rem;list-style:none;margin:0;padding:0;border-top:1px solid rgba(242,242,242,0.14);background:#000;font-family:system-ui,-apple-system,\"Helvetica Neue\",Arial,sans-serif}.ds-socials a{display:flex;justify-content:space-between;align-items:center;min-height:3.25rem;border-bottom:1px solid rgba(242,242,242,0.14);color:#f2f2f2;font-weight:600;text-decoration:none}.ds-socials a:hover{color:var(--glow,#f2f2f2)}.ds-socials a:focus-visible{outline:2px solid #f2f2f2;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Room at 2am",
+    "overview": "The page is a dark club seen from the floor. The ruled 12-column grid AAA Artists uses for layout is reused here as a lighting rig: hairlines at 14% white run the full height of every page, and everything sits on true black. The brightest object in the room is the date of the next night, set at display scale in tabular figures (16.01). The flyer is not pasted on as a picture; it is treated as light, screened into the black with dissolving edges and a blurred spill of its own colour, while a canvas laser fan in that colour rises from beneath it.\n\nDensity is low at the top and tight below. The hero gives one night the whole viewport; the archive then switches to a departures board: fixed columns, tabular dates, one hairline per row. Past nights rest in greyscale and wake in colour on hover, with a single beam of their own glow scanning across the row.\n\nEverything structural is square, white and typographic. There are no radii, no cards and no elevation. The only chroma on any page is borrowed from a flyer, so every event page and every home state takes on the colour of the night it leads with.",
+    "keyCharacteristics": [
+      "True black ground with a full-height 12-column hairline grid (4 columns under 800px).",
+      "White bold sans, tight negative tracking at size, widely tracked uppercase labels.",
+      "Display date in day.month tabular figures as the hero.",
+      "Colour is per event, injected as `--glow` from the flyer, never fixed in the palette.",
+      "Square corners everywhere; borders are 1px hairlines.",
+      "Light, not shadow: depth comes from additive glow, haze and screen blending."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Light Rule",
+        "body": "No hue is ever hard-coded. Colour enters a page only through `--glow` from the event data or the flyer image itself; the fixed palette stays black and white.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Hairline Rule",
+        "body": "Every divider, border and grid line is 1px of `hairline`. There is no second border weight or tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Departure Board Rule",
+        "body": "Every date, year, count and time is set with tabular figures, and dates are written day.month with a full stop (23.10), never with a month name in the display or row slot.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracking Inversion Rule",
+        "body": "Tracking tightens as size grows (-0.01em to -0.04em) and opens only for uppercase labels (0.18em). Mixed-case text is never letter-spaced open.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Not Shadow Rule",
+        "body": "A glow is allowed only when it is emitted light in the event's colour. Grey drop shadows, offset shadows and raised surfaces do not exist in this world.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set `--glow` from the event's `glow` on the page wrapper and on every archive row, and let lasers, haze, scan beams and link hovers read from it.",
+      "Do keep the background pure void black with the 12-column hairline grid behind every page (4 columns under 800px).",
+      "Do set dates as day.month in tabular figures, at display scale (800, -0.04em) in the hero.",
+      "Do use the uppercase label (0.75rem, 600, 0.18em) for navigation, metadata and captions, and never smaller than 0.75rem.",
+      "Do render flyers through the Flyer treatment: screen blend, dissolving mask, blurred spill.",
+      "Do keep past flyers greyscale at rest and restore colour on hover or focus.",
+      "Do honour reduced motion: one still laser frame, no scan, no transitions."
+    ],
+    "donts": [
+      "Don't hard-code any hue. A colour that is not black, white or the event's `glow` does not belong.",
+      "Don't round corners or put content in cards, panels or raised boxes.",
+      "Don't use grey or offset drop shadows; the only glow is emitted light in `--glow`.",
+      "Don't frame the flyer, give it a border or set it on a coloured panel.",
+      "Don't open the tracking on mixed-case text or tighten it on uppercase labels.",
+      "Don't introduce a second border weight or tone beyond the 1px hairline.",
+      "Don't use glyph arrows; outbound links use the drawn arrow icon that matches label weight."
+    ]
+  }
+}

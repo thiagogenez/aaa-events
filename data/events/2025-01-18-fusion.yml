@@ -1,0 +1,29 @@
+title: Fusion
+series: Fusion
+date: "2025-01-18"
+start: "14:00"
+end: "04:00" # RA: main event 2pm to 9pm, after party 9pm to 4am
+venue: Basing House
+city: London
+country: UK
+headliners: [Allen Watts]
+rooms:
+  - lineup:
+      - { name: Allen Watts, ra: allenwatts }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - { name: Doppenberg, ra: doppenberg }
+      - { name: Nina de Koning, ra: ninadekoning }
+      - { name: Orbyte, ra: orbyte }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: Andrew Sharpe, ra: andrewsharpe }
+      - { name: Mr B, aaa: mr-b, ra: djmrb }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+      - { name: Mark Landragin, ra: marklandragin }
+      - Lewis Duggleby
+      - Bald Paul
+flyer: /events/2025-01-18-fusion/flyer.webp
+glow: "#c21ee0" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2018901
+photos:
+  - /events/2025-01-18-fusion/photos/01.webp

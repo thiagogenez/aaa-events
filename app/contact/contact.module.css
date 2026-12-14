@@ -1,0 +1,169 @@
+.main {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 3rem var(--gutter);
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) 5rem;
+}
+.title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin-bottom: 1.5rem;
+}
+.intro p {
+  max-width: 30rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.alt {
+  margin-top: 1.5rem;
+  color: var(--mute);
+}
+.alt a,
+.privacy a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-content: start;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.field .label small {
+  color: var(--mute);
+  font-size: inherit;
+  margin-left: 0.5em;
+}
+.wide,
+.topics,
+.privacy,
+.form > .field:has(input[name="artist"]) {
+  grid-column: 1 / -1;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  background: #0b0b0b;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  border-radius: 0;
+}
+.field textarea {
+  resize: vertical;
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+}
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: #ff6b6b;
+}
+.field input::placeholder {
+  color: rgba(242, 242, 242, 0.35);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+}
+.topics legend {
+  margin-bottom: 0.6rem;
+}
+.topic {
+  position: relative;
+}
+.topic input {
+  position: absolute;
+  opacity: 0;
+}
+.topic span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.topic span:hover {
+  border-color: var(--ink);
+}
+.topic input:checked + span {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.topic input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.privacy {
+  color: var(--mute);
+  font-size: 0.875rem;
+}
+.cta,
+.ghost {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cta {
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+}
+.cta:hover {
+  background: #fff;
+}
+.ghost {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+}
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-self: start;
+  padding: 2rem;
+  border: 1px solid var(--line);
+}
+.doneTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 800px) {
+  .main,
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

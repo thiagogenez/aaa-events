@@ -1,0 +1,47 @@
+/* Split-flap cells, as on a departures board. */
+.flaps {
+  --flap: #141414;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.08em;
+  font-weight: 700;
+  line-height: 1;
+}
+.cell,
+.gap {
+  display: inline-grid;
+  place-items: center;
+  width: 0.78em;
+  height: 1.12em;
+}
+.cell {
+  position: relative;
+  background: var(--flap);
+}
+.cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--bg);
+}
+.gap {
+  width: 0.35em;
+}
+.md .cell,
+.sm .cell {
+  width: 0.92em;
+}
+.xl {
+  font-size: clamp(3.5rem, 7.5vw, 8rem);
+  flex-wrap: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.md {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+.sm {
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+}

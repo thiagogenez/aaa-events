@@ -1,0 +1,30 @@
+title: Chasing Dreams ADE
+series: Chasing Dreams
+date: "2026-10-21"
+start: "13:00"
+end: "21:00"
+venue: Café Restaurant De Kroon
+city: Amsterdam
+country: Netherlands
+festival: ADE
+partner: XiJaro & Pitch's Chasing Dreams # as credited in the RA description
+free: true
+about: A charity fundraiser for the Norrie Disease Foundation.
+headliners: [Xijaro & Pitch]
+rooms:
+  - lineup:
+      - { name: "Xijaro & Pitch", aaa: xijaro-pitch, ra: xijaropitch }
+      - { name: "Hel:Brg", ra: helbrg }
+      - { name: BLR, ra: blrnl }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - { name: Somna x Rinaly, ra: [somna, rinaly] }
+      - { name: Boro, ra: boro }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+flyer: /events/2026-10-21-chasing-dreams-ade/flyer.webp
+glow: "#4a24e0" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2539668
+photos:
+  - /events/2026-10-21-chasing-dreams-ade/photos/01.webp
+  - /events/2026-10-21-chasing-dreams-ade/photos/02.webp
+  - /events/2026-10-21-chasing-dreams-ade/photos/03.webp

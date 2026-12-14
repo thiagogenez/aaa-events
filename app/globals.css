@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --bg: #000;
+  --ink: #f2f2f2;
+  --mute: rgba(242, 242, 242, 0.64);
+  --line: rgba(242, 242, 242, 0.14);
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: #333 var(--bg);
+  caret-color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.arrow {
+  display: inline-block;
+  vertical-align: -0.05em;
+}
+
+.tbc {
+  outline: 1px dashed currentColor;
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Small RA badge after an artist name. */
+.ra {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.15em 0.35em;
+  border: 1px solid var(--line);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  vertical-align: 0.25em;
+  color: var(--mute);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ra:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}

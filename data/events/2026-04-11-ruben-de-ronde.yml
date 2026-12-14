@@ -1,0 +1,37 @@
+title: Ruben de Ronde Extended Set
+series: Fusion
+date: "2026-04-11"
+start: "14:00"
+end: "04:00"
+venue: Egg London
+city: London
+country: UK
+headliners: [Ruben de Ronde]
+rooms:
+  - name: Day party
+    lineup:
+      - { name: Ruben de Ronde, ra: rubenderonde }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - { name: Andrew Sharpe, ra: andrewsharpe }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+      - { name: FROGR, aaa: frogr, ra: frogr }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: Adrian Mega, ra: adrianmega }
+      - Flow State (PL)
+      - { name: Mr B, aaa: mr-b, ra: djmrb }
+  - name: After party, the Loft
+    lineup:
+      - { name: Mark Landragin, ra: marklandragin }
+      - { name: Kev Blundy, ra: kevblundy }
+      - { name: Chris Bayne, ra: chrisbayne }
+      - { name: Ben Dursley, ra: bendursley }
+      - { name: Scotcha, ra: scotcha }
+      - { name: SVRN, ra: svrn }
+flyer: /events/2026-04-11-ruben-de-ronde/flyer.webp
+glow: "#9c4fb5" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2318210
+  - https://www.skiddle.com/whats-on/London/The-Egg---London/Ruben-de-Ronde-Extended-Set/41447876
+cover: /events/2026-04-11-ruben-de-ronde/photos/01.webp
+photos:
+  - /events/2026-04-11-ruben-de-ronde/photos/01.webp

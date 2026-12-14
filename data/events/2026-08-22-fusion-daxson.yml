@@ -1,0 +1,41 @@
+title: Fusion presents Daxson
+series: Fusion
+date: "2026-08-22"
+start: "14:00"
+end: "03:00" # XOYO 2pm to 10pm, After Dark at Colours Hoxton 10pm to 3am
+venue: XOYO
+city: London
+country: UK
+headliners: [Daxson]
+rooms:
+  - name: Main room
+    lineup:
+      - { name: Daxson, ra: daxson }
+      - { name: Krevix, aaa: krevix, ra: krevix }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: FROGR, aaa: frogr, ra: frogr }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+  - name: Second room
+    lineup:
+      - { name: Aldor, ra: aldor }
+      - { name: Mykei, ra: mykei }
+      - { name: YAARS, ra: yaars }
+      - { name: Andrew Sharpe, ra: andrewsharpe }
+      - { name: Mr B, aaa: mr-b, ra: djmrb }
+  - name: After Dark, Colours Hoxton
+    lineup:
+      - { name: Aidyscape, ra: aidyscape }
+      - { name: IZZY, ra: izzynl }
+      - { name: Aldor b2b Krevix, ra: [aldor, krevix] }
+flyer: /events/2026-08-22-fusion-daxson/flyer.webp
+glow: "#fd5e01" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2412915
+  - https://www.skiddle.com/whats-on/London/XOYO/AAA-Fusion-presents-Daxson-extended-set-plus-support/42326656/
+cover: /events/2026-08-22-fusion-daxson/photos/04.webp
+photos:
+  - /events/2026-08-22-fusion-daxson/photos/01.webp
+  - /events/2026-08-22-fusion-daxson/photos/02.webp
+  - /events/2026-08-22-fusion-daxson/photos/03.webp
+  - /events/2026-08-22-fusion-daxson/photos/04.webp

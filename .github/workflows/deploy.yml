@@ -1,0 +1,74 @@
+name: Deploy
+
+# Reusable deploy of the verified "site" artifact to one Worker. Called by CI for staging and
+# by "Deploy production". The job runs in the GitHub environment of the same name, so the
+# Cloudflare token comes from that environment only, and production waits for approval.
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: staging or production
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    permissions:
+      contents: read
+      deployments: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ steps.publish.outputs.url }}
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      TARGET: ${{ inputs.environment }}
+    steps:
+      - name: Check configuration
+        run: |
+          case "$TARGET" in staging|production) ;; *) echo "::error::Unknown environment $TARGET"; exit 1;; esac
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Set the CLOUDFLARE_ACCOUNT_ID variable on the $TARGET environment"; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Set the CLOUDFLARE_API_TOKEN secret on the $TARGET environment"; exit 1; }
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Download the verified export
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: out/
+      - name: Deploy to Cloudflare
+        id: publish
+        run: |
+          if [ "$TARGET" = staging ]; then set -- --env staging; else set --; fi
+          npx --no-install wrangler deploy "$@" | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -n1)
+          test -n "$url" || { echo "::error::No workers.dev URL in the wrangler output"; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Smoke-test the deployed site
+        env:
+          URL: ${{ steps.publish.outputs.url }}
+        run: |
+          for path in / /contact /privacy; do
+            curl -fsS --retry 5 --retry-all-errors --retry-delay 3 "$URL$path" -o page.html
+            grep -q "AAA Events" page.html || { echo "::error::$path did not render"; exit 1; }
+          done
+          curl -fsS "$URL/" -o home.html
+          grep -q "Our next event" home.html || { echo "::error::Home page has no next event"; exit 1; }

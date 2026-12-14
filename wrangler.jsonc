@@ -1,0 +1,24 @@
+{
+  // AAA Events is a static export (next build -> ./out) served by a Worker with static
+  // assets only: no Worker script yet. The contact form backend will add `main` later.
+  //
+  //   default        aaa-events          production, deployed only by "Deploy production"
+  //   --env staging  aaa-events-staging  deployed on every push to main
+  //
+  // Both run on workers.dev until aaaevents.co moves to Cloudflare at launch; the custom
+  // domain is added here then.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aaa-events",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "env": {
+    "staging": {
+      "name": "aaa-events-staging",
+      "workers_dev": true
+    }
+  }
+}

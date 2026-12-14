@@ -1,0 +1,393 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+/* Hero: a crowd photo pushed into the dark, lasers in the flyer's colour on top. */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+  min-height: calc(100svh - 97px);
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  filter: saturate(0.85) brightness(0.7);
+  z-index: -2;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.65)),
+    linear-gradient(to top, #000 1%, transparent 30%);
+}
+.lasers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.haze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 74% 100%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 22% 62%, color-mix(in srgb, var(--glow) 9%, transparent), transparent 75%);
+}
+.heroText,
+.flyer,
+.flyers {
+  position: relative;
+  z-index: 1;
+}
+/* Two parts: the flyers sit side by side, each over a pool of its own colour. */
+.heroPair {
+  grid-template-columns: 5fr 7fr;
+}
+.heroPair .haze {
+  background:
+    radial-gradient(ellipse 40% 55% at 60% 100%, color-mix(in srgb, var(--glow) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 55% at 86% 100%, color-mix(in srgb, var(--glow2) 24%, transparent), transparent 70%);
+}
+.flyers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: end;
+}
+.pairItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.pairItem figcaption {
+  color: var(--mute);
+}
+.pairFlyer {
+  height: min(62vh, 36vw);
+  width: 100%;
+}
+.flyerTbc {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  width: auto;
+  max-width: 100%;
+  color: var(--mute);
+  background: rgba(0, 0, 0, 0.4);
+  text-align: center;
+  padding: 1rem;
+}
+.flyer {
+  height: min(72vh, 46vw);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+/* the logo's filled square, as a marker */
+.kicker::before {
+  content: "";
+  width: 0.85em;
+  height: 0.85em;
+  background: var(--glow);
+  box-shadow: 0 0 18px var(--glow);
+}
+
+.date {
+  font-size: clamp(6.5rem, 17vw, 17rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  margin: 0 0 1rem -0.05em;
+}
+.dateSub {
+  margin-top: 1rem;
+  color: var(--mute);
+}
+.title {
+  margin-top: 1.75rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.where {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--mute);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.cta,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.cta {
+  background: var(--ink);
+  color: var(--bg);
+}
+.cta:hover {
+  background: #fff;
+}
+.ghost {
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.35);
+}
+.ghost:hover {
+  border-color: var(--ink);
+}
+
+.listHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+/* Departures board */
+.board {
+  position: relative;
+  padding: 4.5rem var(--gutter) 3rem;
+  border-bottom: 1px solid var(--line);
+}
+.boardTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+.boardTitle span {
+  color: var(--mute);
+}
+.row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.1rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.head {
+  color: var(--mute);
+  border-top: 0;
+  padding-bottom: 0.75rem;
+}
+.part {
+  font-weight: 700;
+}
+.time {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.time small {
+  color: var(--mute);
+}
+.nowrap {
+  white-space: nowrap;
+}
+.room,
+.status {
+  color: var(--mute);
+}
+.lineup {
+  line-height: 1.7;
+}
+.status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.later {
+  color: var(--mute);
+}
+.later:hover {
+  background: #111;
+  color: var(--ink);
+}
+
+/* Past events: black slabs with the flyer glowing through */
+.archive {
+  position: relative;
+  padding: 4.5rem var(--gutter) 4rem;
+}
+.archiveHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+.archiveHead h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.archiveHead p {
+  color: var(--mute);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem 1rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.slab {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 75%),
+    #0b0b0b;
+  outline: 1px solid var(--line);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: outline-color 0.2s;
+}
+.slabDay,
+.slab > .label {
+  position: relative;
+}
+.slabDay {
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+.slabFlyer {
+  position: absolute;
+  inset: 8% 8% 22%;
+  width: 84%;
+  height: 70%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  filter: grayscale(1);
+  mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+  transition: opacity 0.3s, filter 0.3s;
+}
+.card:hover .slab,
+.card:focus-visible .slab {
+  outline-color: var(--glow, var(--ink));
+}
+.card:hover .slabFlyer,
+.card:focus-visible .slabFlyer {
+  opacity: 1;
+  filter: none;
+}
+.cardTitle {
+  font-weight: 700;
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
+}
+.cardPlace {
+  color: var(--mute);
+}
+
+@media (max-width: 800px) {
+  .page {
+    background-size: 25% 100%;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 2.5rem;
+  }
+  .shade {
+    background: linear-gradient(to top, #000 30%, rgba(0, 0, 0, 0.55));
+  }
+  .flyer {
+    height: 62vh;
+    margin-top: 1rem;
+  }
+  .heroPair {
+    grid-template-columns: 1fr;
+  }
+  .pairFlyer {
+    height: 52vw;
+  }
+  .date {
+    font-size: 30vw;
+  }
+  .boardTitle {
+    flex-direction: column;
+  }
+  .head {
+    display: none;
+  }
+  .row {
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    padding: 1.25rem 0;
+  }
+  .lineup,
+  .status {
+    grid-column: 1 / -1;
+  }
+  .room {
+    grid-column: 2;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .slabDay {
+    font-size: 4rem;
+  }
+}

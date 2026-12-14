@@ -1,0 +1,44 @@
+title: Chasing Dreams 360
+series: Fusion
+date: "2027-01-16"
+start: "14:00"
+end: "02:00"
+venue: Egg London
+city: London
+country: UK
+about: The first 360 stage at an AAA night.
+headliners: [Xijaro & Pitch, Driftmoon]
+rooms:
+  - name: Day party
+    room: Middle Room
+    start: "14:00" # part times from the official flyer; RA gives 14:00 to 02:00 overall
+    end: "22:00"
+    glow: "#f9f46b" # day party lasers: the flyer's "360" yellow
+    lineup:
+      - { name: "Xijaro & Pitch", aaa: xijaro-pitch, ra: xijaropitch }
+      - { name: Driftmoon, ra: driftmoon }
+      - { name: Collide1, ra: collide1 }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+      - { name: Aidyscape, ra: aidyscape }
+  - name: After party
+    room: The Loft
+    start: "22:00"
+    end: "02:00"
+    glow: "#9b4dff" # after party lasers: purple, chosen by Thiago
+    # flyer: after party flyer [TBC]; the event flyer below is the day party one
+    note: Included in the ticket # RA: "Loft and included in ticket price"
+    lineup:
+      - { name: Frank Spector, ra: frankspector }
+      - { name: FROGR, aaa: frogr, ra: frogr }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: Mr B, aaa: mr-b, ra: djmrb }
+      - { name: Andrew Sharpe, ra: andrewsharpe }
+tickets:
+  - { label: Skiddle, url: "https://www.skiddle.com/whats-on/London/Egg-Club/Chasing-Dreams-360/43015898/" }
+  - { label: RA, url: "https://ra.co/events/2558691" }
+flyer: /events/2027-01-16-chasing-dreams-360/flyer.webp
+glow: "#e2701c" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2558691
+  - https://www.skiddle.com/whats-on/London/Egg-Club/Chasing-Dreams-360/43015898/

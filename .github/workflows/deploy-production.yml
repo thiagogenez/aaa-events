@@ -1,0 +1,25 @@
+name: Deploy production
+
+# Manual only, from main. The checks run again in this run, then the deploy job waits for
+# approval on the "production" environment before it can read the production token.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/checks.yml
+
+  deploy:
+    needs: [checks]
+    permissions:
+      contents: read
+      deployments: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: production
+    secrets: inherit

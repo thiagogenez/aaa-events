@@ -1,0 +1,53 @@
+.main {
+  position: relative;
+  max-width: 46rem;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) 5rem;
+  line-height: 1.6;
+}
+.main > .label {
+  color: var(--mute);
+}
+.title {
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.updated {
+  margin-top: 1rem;
+  color: var(--mute);
+}
+.draft {
+  display: block;
+  margin: 2rem 0 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--mute);
+}
+.main section {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.main h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.main p + p,
+.main ul + p,
+.main p + ul {
+  margin-top: 0.75rem;
+}
+.main ul {
+  list-style: square;
+  padding-left: 1.25rem;
+}
+.main li + li {
+  margin-top: 0.4rem;
+}
+.main section a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

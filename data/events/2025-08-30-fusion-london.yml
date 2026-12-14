@@ -1,0 +1,30 @@
+title: Fusion London
+series: Fusion
+date: "2025-08-30"
+start: "14:00"
+end: "22:00"
+venue: Egg London
+city: London
+country: UK
+headliners: [Jorn van Deynhoven]
+rooms:
+  - name: Main rooms
+    lineup:
+      - { name: Jorn van Deynhoven, ra: jornvandeynhoven }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - Dan Cooper
+      - Bryn Whiting
+      - { name: Orbyte, ra: orbyte }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+      - { name: Andrew Sharpe, ra: andrewsharpe }
+      - { name: Mr B, aaa: mr-b, ra: djmrb }
+  - name: Room 2
+    lineup:
+      - UK Trance Society
+flyer: /events/2025-08-30-fusion-london/flyer.webp
+glow: "#c21ee0" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2120106
+photos:
+  - /events/2025-08-30-fusion-london/photos/01.webp

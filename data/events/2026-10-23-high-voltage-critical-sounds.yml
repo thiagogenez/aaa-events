@@ -1,0 +1,28 @@
+title: High Voltage x Critical Sounds
+series: ADE label showcase
+date: "2026-10-23"
+start: "14:00"
+end: "22:00"
+venue: The Tequila Club
+city: Amsterdam
+country: Netherlands
+festival: ADE
+free: true
+headliners: []
+rooms:
+  - lineup:
+      - { name: Allen Watts b2b Steve Dekay, ra: [allenwatts, stevedekay] }
+      - { name: Philippe el Sisi b2b Ferry Tayle, ra: [philippeelsisi, ferrytayle] }
+      - { name: BLR, ra: blrnl }
+      - { name: DIM3NSION, ra: dim3nsion }
+      - { name: FROGR, aaa: frogr, ra: frogr }
+      - { name: Krevix, aaa: krevix, ra: krevix }
+      - { name: Mark Wilks, ra: markwilks }
+      - { name: Nathia Kate, ra: nathiakate }
+      - { name: Roman Messer, ra: romanmesser }
+      - { name: Tronikol, ra: tronikol }
+      - { name: Wakken, ra: wakken }
+flyer: /events/2026-10-23-high-voltage-critical-sounds/flyer.webp
+glow: "#e6bf10" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2539901

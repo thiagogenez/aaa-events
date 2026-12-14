@@ -1,0 +1,28 @@
+title: Fusion meets High Voltage
+series: Fusion
+date: "2026-01-17"
+start: "14:00"
+end: "04:00"
+venue: Basing House
+city: London
+country: UK
+headliners: [Allen Watts, Artento Divini]
+rooms:
+  - lineup:
+      - { name: Allen Watts, ra: allenwatts }
+      - { name: Artento Divini, ra: artentodivini }
+      - { name: 0Gravity, ra: 0gravity }
+      - { name: Daniel Skyver, ra: danielskyver }
+      - { name: C-Systems, aaa: c-systems, ra: c-systems }
+      - { name: FROGR, aaa: frogr, ra: frogr }
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+      - { name: Mr B, aaa: mr-b, ra: djmrb }
+flyer: /events/2026-01-17-fusion-meets-high-voltage/flyer.webp
+glow: "#b026d6" # flyer's dominant colour, used for light spill
+sources:
+  - https://ra.co/events/2211071
+cover: /events/2026-01-17-fusion-meets-high-voltage/photos/02.webp
+photos:
+  - /events/2026-01-17-fusion-meets-high-voltage/photos/01.webp
+  - /events/2026-01-17-fusion-meets-high-voltage/photos/02.webp
