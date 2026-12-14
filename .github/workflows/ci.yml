@@ -31,3 +31,5 @@ jobs:
     uses: ./.github/workflows/deploy.yml
     with:
       environment: staging
+    # a reusable workflow only sees the environment's token when the caller passes secrets on
+    secrets: inherit
