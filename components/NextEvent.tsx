@@ -71,8 +71,9 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
           <Tickets e={e} />
         </div>
         {more && (
-          // client-side navigation, landing on what the hero has not shown yet
-          <Link href={`/events/${e.slug}#lineup`} className={s.more}>
+          // client-side navigation, landing on what the hero has not shown yet; the slug is
+          // encoded so a file name can never smuggle anything into the URL
+          <Link href={`/events/${encodeURIComponent(e.slug)}#lineup`} className={s.more}>
             The night in full
           </Link>
         )}
