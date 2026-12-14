@@ -167,6 +167,19 @@
   background: none;
   color: var(--ink);
 }
+.cta:active,
+.ghost:active {
+  transform: scale(0.97);
+}
+.ghost:active {
+  border-color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta:active,
+  .ghost:active {
+    transform: none;
+  }
+}
 .done {
   display: flex;
   flex-direction: column;

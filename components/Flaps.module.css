@@ -31,6 +31,26 @@
 .gap {
   width: 0.35em;
 }
+/* the old glyph's top half falling on its hinge at the seam: ease-in, so it drops like a flap */
+.cell {
+  perspective: 300px;
+}
+.fall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--flap, #141414);
+  clip-path: inset(0 0 50% 0);
+  transform-origin: 50% 50%;
+  animation: fall 80ms cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+@keyframes fall {
+  to {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+}
 .lg .cell,
 .md .cell,
 .sm .cell,
@@ -38,8 +58,8 @@
   width: 0.92em;
 }
 .xl {
-  /* the 11vw cap keeps "SAT 16 JAN" inside a phone screen */
-  font-size: min(clamp(3.5rem, 7.5vw, 8rem), 11vw);
+  /* the 10vw cap keeps "SAT 16 JAN" and "22 AUG 2026" inside a phone screen */
+  font-size: min(clamp(3.5rem, 7.5vw, 8rem), 10vw);
   font-variant-numeric: tabular-nums;
 }
 .lg {
