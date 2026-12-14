@@ -8,7 +8,7 @@ function card(e: AAAEvent, eager: boolean, className?: string) {
   const d = parts(e);
   return (
     <li key={e.slug} className={className}>
-      <a href={`/events/${e.slug}`} className={s.card}>
+      <a href={`/events/${encodeURIComponent(e.slug)}`} className={s.card}>
         <span className={s.slab} style={{ ["--glow" as string]: e.glow }}>
           {e.flyer && <img src={e.flyer} alt="" className={s.slabFlyer} loading={eager ? "eager" : "lazy"} />}
           <span className={`${s.slabDay} tnum`}>{d.day}</span>
