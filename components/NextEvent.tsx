@@ -109,8 +109,8 @@ export function NextHero({ e, kicker, more }: { e: AAAEvent; kicker: string; mor
 }
 
 // The departures board: one line per part of the night, read like a flight:
-// start - end - part - destination. Later nights follow as one line each.
-export function Timetable({ e, later = [] }: { e: AAAEvent; later?: AAAEvent[] }) {
+// start - end - part - destination. Later nights get their own "Coming up" cards on home.
+export function Timetable({ e }: { e: AAAEvent }) {
   const notes = e.rooms.filter((r) => r.note);
   // every part name padded to the longest one, so the hyphens and the venue line up
   const partWidth = Math.max(...e.rooms.map((r) => (r.name ?? e.title).length));
@@ -145,27 +145,6 @@ export function Timetable({ e, later = [] }: { e: AAAEvent; later?: AAAEvent[] }
             {r.room && <span className={`${s.room} label`}>{r.room}</span>}
           </li>
         ))}
-        {later.map((x) => {
-          const d = parts(x);
-          return (
-            <li key={x.slug}>
-              <a href={`/events/${x.slug}`} className={`${s.row} ${s.later}`}>
-                <span className="tnum">
-                  {d.day} {d.month.toUpperCase()}
-                </span>
-                <span className={s.sep} aria-hidden>
-                  -
-                </span>
-                <strong>{x.title}</strong>
-                <span className={s.sep} aria-hidden>
-                  -
-                </span>
-                <span>{place(x)}</span>
-                <Arrow />
-              </a>
-            </li>
-          );
-        })}
       </ul>
       <div className={`${s.boardFoot} upcomingOnly`}>
         <Tickets e={e} />
