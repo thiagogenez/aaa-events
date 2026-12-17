@@ -51,7 +51,7 @@ the same team.
 - Routes: home (our next event, the departures board of its parts, past events), an event page
   at `/events/[slug]`, `/contact` (form: suggestion, artist suggestion, event idea, other) and
   `/privacy`. The contact form validates in the browser only until the production Worker exists.
-- Contact email: contact@aaaevents.co (Microsoft 365 on the aaaevents.co domain).
+- Contact email: Enquiries@AAAevents.co, written in that case everywhere (Microsoft 365 on the aaaevents.co domain).
 - Dates: `YYYY-MM-DD` is an exact date and `YYYY-MM` means the day is to be confirmed. The date
   alone decides whether an event is upcoming or past.
 - Canonical sources for event facts are RA and Skiddle. Where they disagree with a flyer, RA and
