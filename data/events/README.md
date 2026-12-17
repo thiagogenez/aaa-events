@@ -6,6 +6,8 @@ becomes `/events/2027-01-16-chasing-dreams-360`.
 Rules:
 
 - Only real facts. RA and Skiddle are the canonical sources; list them under `sources`.
+  A night RA never listed (the Apollo 84 nights at ADE 2025) takes another public listing
+  (DJGuide) and the organisers' own Instagram posts instead.
 - `date: "YYYY-MM-DD"` is an exact date. `date: "YYYY-MM"` means the day is to be confirmed.
   The date alone decides whether an event is upcoming or past.
 - Anything unknown is written as `"[TBC]"`, never guessed.
