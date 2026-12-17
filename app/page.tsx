@@ -55,18 +55,33 @@ export default function Home() {
           </section>
         )}
 
-        {/* the nights after the next one, as soon as there is one; gaps read [TBC] */}
-        {upcoming.length > 1 && (
-          <section id="coming" className={`${s.archive} ${s.coming}`} aria-labelledby="coming-title">
-            <div className={s.archiveHead}>
-              <h2 id="coming-title">Coming up</h2>
-              <p className="label tnum">
-                {upcoming.length - 1} more {upcoming.length === 2 ? "night" : "nights"}
-              </p>
-            </div>
-            <ul className={s.grid}>{upcoming.slice(1).map((e) => card(e, false))}</ul>
-          </section>
-        )}
+        {/* the nights after the next one; until one is announced, a [TBC] card holds the place */}
+        <section id="coming" className={`${s.archive} ${s.coming}`} aria-labelledby="coming-title">
+          <div className={s.archiveHead}>
+            <h2 id="coming-title">Coming up</h2>
+            <p className="label tnum">
+              {upcoming.length > 1
+                ? `${upcoming.length - 1} more ${upcoming.length === 2 ? "night" : "nights"}`
+                : `Dates ${TBC}`}
+            </p>
+          </div>
+          <ul className={s.grid}>
+            {upcoming.length > 1 ? (
+              upcoming.slice(1).map((e) => card(e, false))
+            ) : (
+              <li>
+                <div className={s.card}>
+                  <span className={s.slab}>
+                    <span className={`${s.slabNoFlyer} label`}>Flyer {TBC}</span>
+                    <span className={`${s.slabDay} tnum tbc`}>{TBC}</span>
+                  </span>
+                  <span className={s.cardTitle}>Next night to be announced</span>
+                  <span className={s.cardPlace}>{TBC}</span>
+                </div>
+              </li>
+            )}
+          </ul>
+        </section>
 
         <section id="archive" className={s.archive} aria-labelledby="archive-title">
           <div className={s.archiveHead}>
