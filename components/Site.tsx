@@ -1,13 +1,6 @@
-import { CONTACT_EMAIL, EXTERNAL } from "@/lib/site";
+import { CONTACT_EMAIL, EXTERNAL, SOCIALS } from "@/lib/site";
 import { Arrow } from "./Arrow";
 import s from "./Site.module.css";
-
-const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/aaaartistsevents/" },
-  { label: "Facebook", href: "https://www.facebook.com/aaaeventsofficial" },
-  { label: "SoundCloud", href: "https://soundcloud.com/aaaeventsofficial" },
-  { label: "RA", href: "https://ra.co/promoters/142804" },
-];
 
 type Page = "home" | "event" | "contact" | "privacy";
 

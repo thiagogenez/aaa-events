@@ -8,7 +8,8 @@ import { NextHero, Timetable } from "@/components/NextEvent";
 import { Footer, Nav } from "@/components/Site";
 import { type AAAEvent, CROWD_PHOTO, getEvents } from "@/lib/events";
 import { hours, parts, place, seriesLine, TBC } from "@/lib/format";
-import { EXTERNAL } from "@/lib/site";
+import { eventDescription, eventJsonLd } from "@/lib/seo.mjs";
+import { EXTERNAL, SITE_URL } from "@/lib/site";
 import home from "../../home.module.css";
 import s from "./event.module.css";
 
@@ -21,7 +22,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = getEvents().find((x) => x.slug === slug);
-  return { title: e ? `${e.title} · AAA Events` : "AAA Events" };
+  if (!e) return {};
+  const description = eventDescription(e);
+  const images = [e.flyer, e.cover].filter((x): x is string => Boolean(x));
+  return {
+    title: e.title,
+    description,
+    alternates: { canonical: `/events/${e.slug}` },
+    openGraph: { title: e.title, description, ...(images.length && { images }) },
+  };
 }
 
 // The facts block: partner credit, free entry and the short description, when there are any.
@@ -98,6 +107,11 @@ export default async function EventPage({ params }: Props) {
     <div className={home.page} style={{ ["--glow" as string]: e.glow ?? "#ffffff" }}>
       <Nav />
       <main id="content">
+        {/* schema.org MusicEvent, so search engines can list the night with its date and venue */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(e, SITE_URL)).replace(/</g, "\\u003c") }}
+        />
         {e.upcoming ? (
           <>
             <NextHero e={e} kicker={isNext ? "Our next event" : "Coming up"} />

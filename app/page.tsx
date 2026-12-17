@@ -2,6 +2,7 @@ import { NextHero, Timetable } from "@/components/NextEvent";
 import { Footer, Nav } from "@/components/Site";
 import { type AAAEvent, CROWD_PHOTO, getEvents } from "@/lib/events";
 import { parts, place, TBC } from "@/lib/format";
+import { CONTACT_EMAIL, SITE_URL, SOCIALS } from "@/lib/site";
 import s from "./home.module.css";
 
 function card(e: AAAEvent, eager: boolean, className?: string) {
@@ -27,6 +28,19 @@ function card(e: AAAEvent, eager: boolean, className?: string) {
   );
 }
 
+// schema.org Organization: who runs these nights, and where else to find them.
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "AAA Events",
+  legalName: "AAA Artists and Events Ltd",
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/logo-nav.png`,
+  email: CONTACT_EMAIL,
+  foundingDate: "2024-11",
+  sameAs: [...SOCIALS.map((x) => x.href), "https://aaaartists.co"],
+};
+
 export default function Home() {
   const events = getEvents();
   const upcoming = events.filter((e) => e.upcoming);
@@ -37,6 +51,7 @@ export default function Home() {
     <div className={s.page} style={{ ["--glow" as string]: next?.glow ?? "#ffffff" }}>
       <Nav />
       <main id="content">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         {next ? (
           <>
             <NextHero e={next} kicker="Our next event" more />
