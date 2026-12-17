@@ -56,8 +56,9 @@ export function Footer({ current }: { current?: Page }) {
       <div className={s.about}>
         <h2 className={s.heading}>About</h2>
         <p>
-          AAA Events started in 2023, when a group of trance fans put on their first night in London. These days we
-          run Fusion in London and put on showcases at ADE. Our agency,{" "}
+          AAA Events started in November 2024, when a group of trance fans set up AAA Artists and Events. The first
+          night followed in January 2025: Fusion in London, with Allen Watts and Doppenberg. These days we run Fusion
+          in London and put on showcases at ADE. Our agency,{" "}
           <a href="https://aaaartists.co" {...EXTERNAL}>
             AAA Artists
           </a>
