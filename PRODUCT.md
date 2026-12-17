@@ -28,7 +28,8 @@ within the first screen and click through to its ticket page on RA or Skiddle.
 
 ## Positioning
 
-AAA Events is a group of trance fans that started putting on nights in London in 2023. It is the
+AAA Events is a group of trance fans. The company, AAA Artists and Events Ltd, started in November
+2024, and the first night was Fusion in London in January 2025, with Allen Watts and Doppenberg (per Paul). It is the
 brand behind several named events: the Fusion series in London, ADE showcases and partnership
 events such as Chasing Dreams. AAA Artists, the agency launched in 2026, is the next chapter of
 the same team.
