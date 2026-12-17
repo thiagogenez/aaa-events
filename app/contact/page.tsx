@@ -9,7 +9,7 @@ import { ContactForm } from "./ContactForm";
 import s from "./contact.module.css";
 
 export const metadata: Metadata = {
-  title: "Contact · AAA Events",
+  title: "Contact",
   description: "Suggest an artist, pitch an idea for a night, or just say hello.",
 };
 

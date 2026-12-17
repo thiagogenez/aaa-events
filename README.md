@@ -35,3 +35,10 @@ Each GitHub environment needs the `CLOUDFLARE_ACCOUNT_ID` variable and a
 Until launch every page is sent with `X-Robots-Tag: noindex` (see `public/_headers`). Remove
 it, and add the aaaevents.co custom domain to `wrangler.jsonc`, when the domain moves to
 Cloudflare.
+
+Search and AI crawlers: `app/robots.ts` (every crawler allowed), `app/sitemap.ts` and
+`app/llms.txt/route.ts` are rebuilt from the event data, and every event page carries a
+schema.org `MusicEvent` (`lib/seo.mjs`). They all point at `SITE_URL` (aaaevents.co), so they
+only start to count once the domain is live and the noindex header is gone. Staging and
+production share one build, so removing that header also opens staging: at launch, keep
+staging out of indexes some other way (for example Cloudflare Access on its workers.dev host).

@@ -15,7 +15,7 @@ const CONTROLLER = {
 const LAST_UPDATED = "14 December 2026";
 
 export const metadata: Metadata = {
-  title: "Privacy · AAA Events",
+  title: "Privacy",
   description: "How AAA Events handles the messages you send through this website.",
   robots: { index: false, follow: true },
 };
