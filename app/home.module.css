@@ -315,18 +315,6 @@
   margin-left: auto;
   color: var(--mute);
 }
-.later {
-  color: var(--mute);
-  transition: background-color 0.2s, color 0.2s;
-}
-.later strong {
-  color: var(--ink);
-}
-.later:hover,
-.later:focus-visible {
-  background: #111;
-  color: var(--ink);
-}
 .boardFoot {
   display: flex;
   flex-wrap: wrap;
@@ -342,6 +330,10 @@
 .archive {
   position: relative;
   padding: 4.5rem var(--gutter) 4rem;
+}
+/* the nights after the next one sit above the archive, on the same slabs */
+.coming + .archive {
+  padding-top: 0;
 }
 .archiveHead {
   display: flex;
@@ -413,6 +405,19 @@
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.05em;
+}
+/* a night still being booked: the unknown day and the missing flyer read as [TBC] */
+.slabDay:global(.tbc) {
+  font-size: 1.25rem;
+  align-self: flex-start;
+}
+.slabNoFlyer {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--mute);
+  white-space: nowrap;
 }
 .slabFlyer {
   position: absolute;

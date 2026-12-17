@@ -10,8 +10,12 @@ function card(e: AAAEvent, eager: boolean, className?: string) {
     <li key={e.slug} className={className}>
       <a href={`/events/${encodeURIComponent(e.slug)}`} className={s.card}>
         <span className={s.slab} style={{ ["--glow" as string]: e.glow }}>
-          {e.flyer && <img src={e.flyer} alt="" className={s.slabFlyer} loading={eager ? "eager" : "lazy"} />}
-          <span className={`${s.slabDay} tnum`}>{d.day}</span>
+          {e.flyer ? (
+            <img src={e.flyer} alt="" className={s.slabFlyer} loading={eager ? "eager" : "lazy"} />
+          ) : (
+            <span className={`${s.slabNoFlyer} label`}>Flyer {TBC}</span>
+          )}
+          <span className={`${s.slabDay} tnum ${d.day === TBC ? "tbc" : ""}`}>{d.day}</span>
           <span className={`${s.slabWhen} label tnum`}>
             {d.month} {d.year}
           </span>
@@ -36,7 +40,7 @@ export default function Home() {
         {next ? (
           <>
             <NextHero e={next} kicker="Our next event" more />
-            <Timetable e={next} later={upcoming.slice(1)} />
+            <Timetable e={next} />
           </>
         ) : (
           <section id="next" className={s.hero} aria-labelledby="next-title">
@@ -48,6 +52,19 @@ export default function Home() {
                 {TBC}
               </h1>
             </div>
+          </section>
+        )}
+
+        {/* the nights after the next one, as soon as there is one; gaps read [TBC] */}
+        {upcoming.length > 1 && (
+          <section id="coming" className={`${s.archive} ${s.coming}`} aria-labelledby="coming-title">
+            <div className={s.archiveHead}>
+              <h2 id="coming-title">Coming up</h2>
+              <p className="label tnum">
+                {upcoming.length - 1} more {upcoming.length === 2 ? "night" : "nights"}
+              </p>
+            </div>
+            <ul className={s.grid}>{upcoming.slice(1).map((e) => card(e, false))}</ul>
           </section>
         )}
 
