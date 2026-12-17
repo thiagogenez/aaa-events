@@ -1,0 +1,33 @@
+title: "Apollo 84: Flight 1"
+series: Apollo 84
+date: "2025-10-22"
+start: "13:00"
+end: "22:00"
+venue: Eighty-Four
+city: Amsterdam
+country: Netherlands
+festival: ADE
+partner: Garmash Event Point # the flyer reads "Garmash Event Point & AAA Events presents"
+free: true
+headliners: []
+rooms:
+  - lineup: # A to Z, as billed on the flyer
+      - Bella Kri's
+      - D72 & Natalie Gioia (live)
+      - Dan Stone
+      - Estiva
+      - Farius
+      - { name: Frank Spector, ra: frankspector }
+      - { name: "Hel:Brg (Ahmed Helmy & Doppenberg pres.)", ra: helbrg }
+      - "Hel:sløwed"
+      - Matt Fax
+      - Owen McCoy
+      - { name: Somna, ra: somna }
+      - { name: Thiago Genez, aaa: thiago, ra: thiagogenez }
+flyer: /events/2025-10-22-apollo-84-flight-1/flyer.webp # from Instagram post DOlDsIwjOGb
+glow: "#a65a32" # the flyer's copper glow, used for light spill
+sources:
+  - https://www.djguide.nl/party.p/533169/apollo-84-flight-1
+  - https://www.instagram.com/p/DOlDsIwjOGb/
+  - https://www.instagram.com/p/DQdCOpziJ9E/
+cover: /events/2025-10-22-apollo-84-flight-1/cover.webp # Dan Stone at the night, Garmash Event Point's Instagram post DQdCOpziJ9E

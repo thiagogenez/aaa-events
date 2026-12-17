@@ -1,0 +1,33 @@
+title: "Apollo 84: Flight 2"
+series: Apollo 84
+date: "2025-10-24"
+start: "13:00"
+end: "22:00"
+venue: Eighty-Four
+city: Amsterdam
+country: Netherlands
+festival: ADE
+partner: Garmash Event Point # the flyer reads "Garmash Event Point & AAA Events presents"
+free: true
+headliners: []
+rooms:
+  - lineup: # A to Z, as billed on the flyer
+      - Amber Revival (DJ set & live)
+      - { name: Artento Divini, ra: artentodivini }
+      - { name: BLR, ra: blrnl }
+      - { name: Collide1, ra: collide1 }
+      - Craig Connelly
+      - Dan Cooper
+      - David Gravell
+      - { name: FROGR, aaa: frogr, ra: frogr }
+      - Meetch
+      - { name: SAGO, aaa: sago, ra: sago-uk }
+      - { name: Steve Dekay, ra: stevedekay }
+      - { name: "Xijaro & Pitch", aaa: xijaro-pitch, ra: xijaropitch }
+flyer: /events/2025-10-24-apollo-84-flight-2/flyer.webp # Garmash Event Point's Instagram post DOiklhPjPAb
+glow: "#d0561c" # the flyer's orange, used for light spill
+sources:
+  - https://www.djguide.nl/party.p/533178/apollo-84-flight-2
+  - https://www.instagram.com/p/DOiklhPjPAb/
+  - https://www.instagram.com/p/DQmxSwQjA6j/
+cover: /events/2025-10-24-apollo-84-flight-2/cover.webp # Craig Connelly at the night, Garmash Event Point's Instagram post DQmxSwQjA6j
